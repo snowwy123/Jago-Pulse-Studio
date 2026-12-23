@@ -153,3 +153,7 @@ When `shell.js` moves controls out of a container, that module must listen on th
 ## Moving controls
 
 `drives.js` turns a control into something that moves by itself. `targets` names each control by its element id; `apply` runs after the section controls in `music-controls.js`, so previews, exports and wallpapers agree. A drive follows an analysed signal, marked hits, a beat-locked wave or recorded moves. Live MIDI and slider positions are only used while the hand is moving (`PulseDriveLive`); exports read saved points. `drives-ui.js` adds the wave button, the panel, recording and MIDI. Run `node --test Source/Tests/drives.test.cjs` and `node Source/Tests/drives-browser.cjs`.
+
+## Send
+
+`suite-bridge.js` and `Windows/JagoSendHost.cs` are copies. Edit them in `Jago-Suite/Suite/shared` and run `node sync-bridge.cjs` there. `suite-adapter.js` holds what Pulse itself sends and receives. Check with `node Jago-Suite/Suite/Tests/send-routes.cjs pulse`.
