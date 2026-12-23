@@ -50,6 +50,11 @@ add('Chromatic blobs',2,'blobs',['Soft islands','Living cutouts','Translucent po
 add('Falling sparks',0,'sparks',['Firefly fall','Slanted rain','Ember drift'],'light particles sparks');
 add('Concentric fans',4,'fans',['Arc rhythm','Quarter turns','Interwoven fans'],'pattern print arcs');
 add('Typographic blocks',5,'type-blocks',['Type stack','Sliding columns','Layered headlines'],'type block poster',false,true);
+add('Shockwaves',3,'shockwaves',['Drum rings','Hex impact','Wandering hits'],'beat rings impact drum');
+add('Light wall',3,'lightwall',['Level wall','Checker flash','Signal scroll'],'beat audio grid lights led');
+add('Beat confetti',3,'confetti',['Dot burst','Paper cannons','Cut-paper pops'],'beat particles party');
+add('Sunburst',1,'sunburst',['Rising sun','Strobe wheel','Corner rays'],'beat rays poster bold');
+add('Poster shapes',4,'poster',['Round cuts','Sharp cuts','Arc stacks'],'beat geometric bauhaus bold');
 const byName=Object.fromEntries(families.map(f=>[f.name,f]));
 function hash(s){let n=2166136261;for(const c of String(s))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
 function look(f,id,seed=''){return f.looks.find(v=>v.id===id)||f.looks[hash(seed)%f.looks.length];}

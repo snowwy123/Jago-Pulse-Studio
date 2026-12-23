@@ -30,12 +30,7 @@
   "followPassages": false,
   "passages": [],
   "groupControllers": {},
-  "paletteLocks": {
-    "background": false,
-    "primary": false,
-    "secondary": false,
-    "highlight": false
-  },
+  "paletteLocks": {},
   "paletteSyncJourney": true,
   "audioStart": 0,
   "analysis": null,
@@ -43,6 +38,8 @@
   "autoCount": false,
   "pacing": "balanced",
   "reactivity": 0.5,
+  "presence": 0.6,
+  "beatPunch": 0.5,
   "transition": "dissolve",
   "transitionLength": 1,
   "transparent": false,
@@ -136,22 +133,7 @@
           },
           "localMusic": true,
           "musicBoost": 1,
-          "responseReason": "Let sustained energy move the light gradually.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "Let sustained energy move the light gradually."
         }
       ],
       "recipe": "Aurora curtains",
@@ -159,8 +141,7 @@
       "lookName": "Solar folds",
       "filmRole": "opening",
       "styleDirection": "After hours",
-      "compositionNote": "Light develops gradually; quieter passages leave space.",
-      "overlays": []
+      "compositionNote": "Light develops gradually; quieter passages leave space."
     },
     {
       "id": "scene-1",
@@ -230,22 +211,7 @@
           },
           "localMusic": true,
           "musicBoost": 1,
-          "responseReason": "The family supplies its own characteristic animation. Add drift separately if wanted.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "The family supplies its own characteristic animation. Add drift separately if wanted."
         }
       ],
       "recipe": "Ribbon helix",
@@ -253,8 +219,7 @@
       "lookName": "Braided helix",
       "filmRole": "build",
       "styleDirection": "After hours",
-      "compositionNote": "Light develops gradually; quieter passages leave space.",
-      "overlays": []
+      "compositionNote": "Light develops gradually; quieter passages leave space."
     },
     {
       "id": "scene-2",
@@ -324,22 +289,7 @@
           },
           "localMusic": true,
           "musicBoost": 1,
-          "responseReason": "Let sustained energy move the light gradually.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "Let sustained energy move the light gradually."
         }
       ],
       "recipe": "Light leaks",
@@ -347,8 +297,7 @@
       "lookName": "Double exposure",
       "filmRole": "build",
       "styleDirection": "After hours",
-      "compositionNote": "Light develops gradually; quieter passages leave space.",
-      "overlays": []
+      "compositionNote": "Light develops gradually; quieter passages leave space."
     },
     {
       "id": "scene-3",
@@ -418,22 +367,7 @@
           },
           "localMusic": true,
           "musicBoost": 1,
-          "responseReason": "Let sustained energy move the light gradually.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "Let sustained energy move the light gradually."
         }
       ],
       "recipe": "Photon filaments",
@@ -441,8 +375,7 @@
       "lookName": "Northern threads",
       "filmRole": "breathing",
       "styleDirection": "After hours",
-      "compositionNote": "Light develops gradually; quieter passages leave space.",
-      "overlays": []
+      "compositionNote": "Light develops gradually; quieter passages leave space."
     },
     {
       "id": "scene-4",
@@ -512,22 +445,7 @@
           },
           "localMusic": true,
           "musicBoost": 1,
-          "responseReason": "The family supplies its own characteristic animation. Add drift separately if wanted.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "The family supplies its own characteristic animation. Add drift separately if wanted."
         }
       ],
       "recipe": "Ribbon helix",
@@ -535,8 +453,7 @@
       "lookName": "Braided helix",
       "filmRole": "peak",
       "styleDirection": "After hours",
-      "compositionNote": "Light develops gradually; quieter passages leave space.",
-      "overlays": []
+      "compositionNote": "Light develops gradually; quieter passages leave space."
     },
     {
       "id": "scene-5",
@@ -607,22 +524,7 @@
           "localMusic": true,
           "musicBoost": 1,
           "responseReason": "Let sustained energy move the light gradually.",
-          "filmSettle": true,
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "filmSettle": true
         }
       ],
       "recipe": "Aurora curtains",
@@ -630,8 +532,7 @@
       "lookName": "Veil",
       "filmRole": "ending",
       "styleDirection": "After hours",
-      "compositionNote": "Light develops gradually; quieter passages leave space.",
-      "overlays": []
+      "compositionNote": "Light develops gradually; quieter passages leave space."
     }
   ],
   "artDirection": "night",
@@ -688,39 +589,5 @@
       "peak",
       "ending"
     ]
-  },
-  "grade": {
-    "enabled": true,
-    "exposure": 0,
-    "brightness": 1,
-    "contrast": 1,
-    "saturation": 1,
-    "highlights": 0
-  },
-  "gain": 0.8,
-  "overlays": [],
-  "markers": [],
-  "cycleTarget": "artwork",
-  "cyclePeriod": 18,
-  "cycleBlend": 1,
-  "cycleColours": [
-    "#32dfff",
-    "#ff36ad",
-    "#ffc53a"
-  ],
-  "captionSize": 0.045,
-  "captionY": 0.83,
-  "captionWidth": 0.88,
-  "captionMotion": "none",
-  "captionAlign": "center",
-  "captionColour": "#fff4da",
-  "captionHighlight": "#ffc53a",
-  "captionBackdropColour": "#10131b",
-  "captionBackdrop": 0,
-  "captionOutline": 0.13,
-  "captionFont": "Arial",
-  "cutRhythm": "measured",
-  "paletteJourneyPeriod": 30,
-  "wordBank": "",
-  "textCredit": ""
+  }
 }

@@ -116,7 +116,7 @@
   music.append(make('h2', '', 'Music'), find('audioName'), pair(musicButton(), 'removeAudio'), row('volume'), row('audioStart'), find('analyse'), find('analysisReport'));
   card(music, 'Beat', [pair('bpm', 'offset'), pair('tap', 'checkPulse'), pair('halfTempo', 'doubleTempo'), find('expressiveTiming')?.parentElement], true);
   card(music, 'Cuts from the music', ['musicCuts', 'autoCount', 'pacing', 'cutMode', 'cutRhythm', 'beatGroup', 'cutOffset', 'wholeTrack', pair('retime', 'snapScenes'), 'fitTrack']);
-  card(music, 'What moves to it', ['reactivity', 'motionSignal', 'revealSignal', 'followPassages']);
+  card(music, 'What moves to it', ['reactivity', 'beatPunch', 'presence', 'motionSignal', 'revealSignal', 'followPassages']);
   card(music, 'Moving controls', [PulseDrivesUI.board], true);
   card(music, 'Song sections', ['openMusicControls', 'returnToVisualAudition', find('copyPassages')?.parentElement, 'passageList']);
   music.append(find('openSoundTransfer'));
@@ -126,7 +126,7 @@
   for (const n of musicOld) if (n.parentNode === music && !['openSoundTransfer', 'returnToVisualAudition'].includes(n.id)) musicRest.append(n);
   music.append(musicRest);
   say({ openMusicControls: 'Edit sections and what they control…', openSoundTransfer: 'Bring music from Sound…', checkPulse: 'Check by ear…', removeAudio: 'Remove', wholeTrack: 'Generate for the whole track', retime: 'Fit scenes to cuts', snapScenes: 'Snap to beats', fitTrack: 'Match the song length', copyPassages: 'Use the analysis', addPassage: 'Add at playhead' });
-  relabel({ bpm: 'BPM', offset: 'First beat', volume: 'Level', audioStart: 'Start in the track', musicCuts: 'Cut scenes to the music', autoCount: 'Let the music choose how many', beatGroup: 'Beats per group', cutOffset: 'Cut early or late', reactivity: 'How strongly', motionSignal: 'Movement follows', revealSignal: 'Reveals follow', followPassages: 'Follow the energy of each section' });
+  relabel({ bpm: 'BPM', offset: 'First beat', volume: 'Level', audioStart: 'Start in the track', musicCuts: 'Cut scenes to the music', autoCount: 'Let the music choose how many', beatGroup: 'Beats per group', cutOffset: 'Cut early or late', reactivity: 'How strongly', beatPunch: 'Beat punch', presence: 'Visual strength', motionSignal: 'Movement follows', revealSignal: 'Reveals follow', followPassages: 'Follow the energy of each section' });
   function musicButton() {
     const b = make('button', '', 'Add music…');
     b.id = 'addMusic';

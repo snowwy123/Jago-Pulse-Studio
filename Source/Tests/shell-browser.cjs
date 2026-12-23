@@ -90,7 +90,7 @@ const { chromium } = require(process.env.PULSE_PLAYWRIGHT || 'playwright'), path
     await p.locator('#benchBtn').click();
     await p.locator('#menuExamples').click();
     assert((await p.locator('#exampleDialog .shelf button').count()) > 20);
-    await p.locator('#exampleDialog button', { hasText: 'Kinetic type' }).first().click();
+    await p.locator('#exampleDialog button', { hasText: 'Make room' }).first().click();
     await p.waitForFunction(() => project.name === 'Kinetic type' || project.recipe === 'Kinetic type');
     checks.push('Film only and the example shelf work');
     // Find reaches every settings pane

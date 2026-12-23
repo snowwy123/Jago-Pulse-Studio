@@ -43,6 +43,8 @@
   "autoCount": true,
   "pacing": "balanced",
   "reactivity": 0.5,
+  "presence": 0.6,
+  "beatPunch": 0.5,
   "transition": "cut",
   "transitionLength": 0.35,
   "transparent": false,

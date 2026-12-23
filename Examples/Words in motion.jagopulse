@@ -30,12 +30,7 @@
   "followPassages": false,
   "passages": [],
   "groupControllers": {},
-  "paletteLocks": {
-    "background": false,
-    "primary": false,
-    "secondary": false,
-    "highlight": false
-  },
+  "paletteLocks": {},
   "paletteSyncJourney": true,
   "audioStart": 0,
   "analysis": null,
@@ -43,6 +38,8 @@
   "autoCount": true,
   "pacing": "balanced",
   "reactivity": 0.5,
+  "presence": 0.6,
+  "beatPunch": 0.5,
   "transition": "dissolve",
   "transitionLength": 0.35,
   "transparent": false,
@@ -251,29 +248,13 @@
             "amount": 0.08,
             "continuous": true
           },
-          "responseReason": "Let sustained energy move the light gradually.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "Let sustained energy move the light gradually."
         }
       ],
       "recipe": "Aurora curtains",
       "familyVariant": "soft",
       "lookName": "Veil",
-      "filmRole": "opening",
-      "overlays": []
+      "filmRole": "opening"
     },
     {
       "id": "scene-1",
@@ -343,29 +324,13 @@
             "amount": 0.08,
             "continuous": true
           },
-          "responseReason": "Let sustained energy move the light gradually.",
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "responseReason": "Let sustained energy move the light gradually."
         }
       ],
       "recipe": "Aurora curtains",
       "familyVariant": "layered",
       "lookName": "Polar ribbons",
-      "filmRole": "peak",
-      "overlays": []
+      "filmRole": "peak"
     },
     {
       "id": "scene-2",
@@ -436,34 +401,18 @@
             "continuous": true
           },
           "responseReason": "Let sustained energy move the light gradually.",
-          "filmSettle": true,
-          "aboveVisual": false,
-          "imageSampling": "smooth",
-          "cellTreatment": "faceted",
-          "gradient": 0,
-          "perspectiveX": 0.5,
-          "perspectiveY": 0.5,
-          "focalMode": "auto",
-          "stepBeats": 0,
-          "tileScale": 1,
-          "spacing": 1,
-          "morphAmount": 0,
-          "morphRate": 0.08,
-          "textIn": 0.18,
-          "textOut": 0.15,
-          "textStyle": "original"
+          "filmSettle": true
         }
       ],
       "recipe": "Aurora curtains",
       "familyVariant": "layered",
       "lookName": "Polar ribbons",
-      "filmRole": "ending",
-      "overlays": []
+      "filmRole": "ending"
     }
   ],
   "captionFont": "Georgia",
-  "captionSize": 0.065,
-  "captionY": 0.65,
+  "captionSize": 0.085,
+  "captionY": 0.5,
   "captionWidth": 0.8,
   "captionMotion": "fade",
   "captionColour": "#fff4da",
@@ -484,39 +433,5 @@
       "peak",
       "ending"
     ]
-  },
-  "grade": {
-    "enabled": true,
-    "exposure": 0,
-    "brightness": 1,
-    "contrast": 1,
-    "saturation": 1,
-    "highlights": 0
-  },
-  "gain": 0.8,
-  "overlays": [],
-  "markers": [],
-  "cycleMode": "off",
-  "cycleTarget": "artwork",
-  "cyclePeriod": 18,
-  "cycleBlend": 1,
-  "cycleColours": [
-    "#32dfff",
-    "#ff36ad",
-    "#ffc53a"
-  ],
-  "captionAlign": "center",
-  "captionBackdropColour": "#10131b",
-  "cutRhythm": "measured",
-  "familyScope": "all",
-  "familyVariety": "adventurous",
-  "familyPool": [],
-  "selectedFamilies": [],
-  "selectedCollections": [],
-  "paletteJourney": "off",
-  "paletteJourneyPeriod": 30,
-  "textSource": "manual",
-  "wordBank": "",
-  "textCredit": "",
-  "artDirection": "none"
+  }
 }

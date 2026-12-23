@@ -157,3 +157,10 @@ When `shell.js` moves controls out of a container, that module must listen on th
 ## Send
 
 `suite-bridge.js` and `Windows/JagoSendHost.cs` are copies. Edit them in `Jago-Suite/Suite/shared` and run `node sync-bridge.cjs` there. `suite-adapter.js` holds what Pulse itself sends and receives. Check with `node Jago-Suite/Suite/Tests/send-routes.cjs pulse`.
+
+## Strength, beat looks and pictures
+
+- presence.js: Visual strength and Beat punch. Both are project settings (`presence`, `beatPunch`). A film saved before they existed carries neither, and every change to how something is drawn is held behind `presence > 0`, so old films stay pixel for pixel the same.
+- beat-fields.js: five families drawn from the last few beats (Shockwaves, Light wall, Beat confetti, Sunburst, Poster shapes).
+- picture-fx.js and picture-ui.js: treatments for imported pictures, and the drop-a-picture route. The picture itself is never changed. `PulsePicture.scenes` cuts a whole film to the beat.
+- Source/make-examples.cjs writes every drawn example. Run it after changing how films are generated; keep examples to things the gallery preview cannot show.

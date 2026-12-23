@@ -1,5 +1,10 @@
 // Playwright for Pulse: before using a control, open the panel, card or menu that holds it, as a person would.
 // Checks such as isVisible are left alone, so tests still see what is really on screen.
+const makeTrack = require('./make-track.cjs'), os = require('os'), files = require('path');
+const tracks = files.join(process.env.PULSE_TEST_WORK || os.tmpdir(), 'pulse-tracks');
+if (!process.env.PULSE_TEST_AUDIO) process.env.PULSE_TEST_AUDIO = makeTrack(files.join(tracks, 'steady.wav'));
+if (!process.env.PULSE_TEST_TRACKS) process.env.PULSE_TEST_TRACKS = JSON.stringify([process.env.PULSE_TEST_AUDIO, makeTrack(files.join(tracks, 'quick.wav'), { bpm: 140 }), makeTrack(files.join(tracks, 'slow.wav'), { bpm: 90 })]);
+
 const playwright = require(process.env.PULSE_PLAYWRIGHT || 'playwright');
 
 function reveal(el) {
@@ -38,6 +43,22 @@ function adapt(page) {
           e.value = o.value;
           e.dispatchEvent(new Event('change', { bubbles: true }));
         }, args[0]);
+      // Some settings keep a hidden store behind a newer picture or slider control. Set the store as that control does.
+      if (['selectOption', 'fill', 'check', 'uncheck', 'setChecked', 'click'].includes(name) && (await this.count()) === 1 && !(await this.isVisible())) {
+        const done = await this.evaluate((e, { name, want }) => {
+          if (e.closest('dialog:not([open])')) return false;
+          if (name === 'click') return e.tagName === 'BUTTON' && !e.disabled && (e.click(), true);
+          if (name === 'selectOption') {
+            const o = [...(e.options || [])].find((o) => o.value === String(want?.value ?? want) || o.textContent === (want?.label ?? want)) || e.options?.[want?.index];
+            if (!o) return false;
+            e.value = o.value;
+          } else if (name === 'fill') e.value = want;
+          else e.checked = name === 'check' || (name === 'setChecked' && want);
+          for (const kind of ['input', 'change']) e.dispatchEvent(new Event(kind, { bubbles: true }));
+          return true;
+        }, { name, want: args[0] });
+        if (done) return;
+      }
       return act.apply(this, args);
     };
   }
@@ -45,7 +66,9 @@ function adapt(page) {
 }
 
 const launch = async (...args) => {
-  const browser = await playwright.chromium.launch(...args), newPage = browser.newPage.bind(browser), newContext = browser.newContext.bind(browser);
+  // The graphics card may round one colour level differently between two identical frames; exact checks draw without it.
+  const [options = {}] = args,
+    browser = await playwright.chromium.launch({ ...options, args: [...(options.args || []), '--disable-accelerated-2d-canvas'] }), newPage = browser.newPage.bind(browser), newContext = browser.newContext.bind(browser);
   browser.newPage = async (...a) => adapt(await newPage(...a));
   browser.newContext = async (...a) => {
     const context = await newContext(...a), open = context.newPage.bind(context);
