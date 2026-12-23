@@ -149,3 +149,7 @@ Preview budgeting: preview-budget.js is a pure preview-copy policy; do not apply
 When `shell.js` moves controls out of a container, that module must listen on the controls themselves and query the document, not the container.
 
 `look.css`, `look.js` and `fonts` are copies of the look shared by every studio. Edit them in `Jago-Suite/Suite/Look` and run `sync.cjs` there. `shell-browser.cjs` checks the interface. Other browser tests load `workspace-driver.cjs`, which opens the panel holding a control before using it.
+
+## Moving controls
+
+`drives.js` turns a control into something that moves by itself. `targets` names each control by its element id; `apply` runs after the section controls in `music-controls.js`, so previews, exports and wallpapers agree. A drive follows an analysed signal, marked hits, a beat-locked wave or recorded moves. Live MIDI and slider positions are only used while the hand is moving (`PulseDriveLive`); exports read saved points. `drives-ui.js` adds the wave button, the panel, recording and MIDI. Run `node --test Source/Tests/drives.test.cjs` and `node Source/Tests/drives-browser.cjs`.

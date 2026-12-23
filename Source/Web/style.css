@@ -385,3 +385,16 @@ dialog .familyPreviewButton{padding:0 0 6px}
  #familyDialog[open],#familyDialog .familyBrowserBody,#familyDialog .familyBrowserBody>div:first-child{overflow:auto;display:block}
  #familyCards{grid-template-columns:1fr 1fr}
 }
+
+/* Moving controls */
+.can-drive{position:relative}
+.drive-button{position:absolute;right:3px;top:50%;transform:translateY(-50%);z-index:3;width:21px!important;min-width:0!important;height:30px!important;padding:2px!important;border-radius:7px!important;background:var(--j-panel)!important;color:var(--j-text);opacity:0;display:grid;place-items:center}
+.can-drive:hover .drive-button,.drive-button:focus-visible,.driven .drive-button{opacity:1}
+.can-drive:hover>:is(output,input[type=number]),.driven>:is(output,input[type=number]){margin-right:20px}
+.driven .drive-button{background:var(--j-go)!important;color:var(--j-goText)}
+@media(hover:none){.drive-button{opacity:1}.can-drive>:is(output,input[type=number]){margin-right:20px}}
+#drivePanel{position:absolute;right:16px;top:16px;z-index:20;width:300px;max-height:calc(100% - 32px);overflow:auto;padding:16px;border-radius:14px;background:var(--j-panel);color:var(--j-text);box-shadow:0 14px 44px #0007}
+.drive-head{display:flex;align-items:center;justify-content:space-between}.drive-head h2{margin:0!important}.drive-head button{width:36px;height:36px;min-width:0;padding:0;background:none;font-size:20px}
+#driveView{width:100%;height:56px;display:block;border-radius:10px;background:var(--j-well);margin:8px 0 12px}
+.drive-row{display:block;width:100%;height:auto!important;min-height:36px;text-align:left!important;margin-bottom:6px;white-space:normal}
+#driveRecord[aria-pressed=true]{background:#c8321f;color:#fff}

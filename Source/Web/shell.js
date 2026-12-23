@@ -117,6 +117,7 @@
   card(music, 'Beat', [pair('bpm', 'offset'), pair('tap', 'checkPulse'), pair('halfTempo', 'doubleTempo'), find('expressiveTiming')?.parentElement], true);
   card(music, 'Cuts from the music', ['musicCuts', 'autoCount', 'pacing', 'cutMode', 'cutRhythm', 'beatGroup', 'cutOffset', 'wholeTrack', pair('retime', 'snapScenes'), 'fitTrack']);
   card(music, 'What moves to it', ['reactivity', 'motionSignal', 'revealSignal', 'followPassages']);
+  card(music, 'Moving controls', [PulseDrivesUI.board], true);
   card(music, 'Song sections', ['openMusicControls', 'returnToVisualAudition', find('copyPassages')?.parentElement, 'passageList']);
   music.append(find('openSoundTransfer'));
   const musicRest = make('div');
