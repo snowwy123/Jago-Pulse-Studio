@@ -1,4 +1,4 @@
-const {chromium}=require(process.env.PULSE_PLAYWRIGHT||'playwright');
+const {chromium}=require('./workspace-driver.cjs');
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const repo=path.resolve(__dirname,'../..').replaceAll('\\','/'),out=process.env.PULSE_TEST_WORK||path.join(repo,'Test-output/visuals');fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true,args:['--autoplay-policy=no-user-gesture-required']});try{let page=await browser.newPage({viewport:{width:1550,height:1050},acceptDownloads:true}),errors=[],checks=[];page.on('pageerror',e=>errors.push(e.stack));page.on('dialog',d=>d.accept());await page.goto('file:///'+repo+'/Jago-Pulse.html');await require('./test-panels.cjs').expand(page);await page.waitForFunction(()=>window.PulseApp);function verify(v,name){assert.ok(v,name);checks.push(name);}

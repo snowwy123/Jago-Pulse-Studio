@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),a=require('node:assert/strict');
+const {chromium}=require('./workspace-driver.cjs'),fs=require('fs'),path=require('path'),a=require('node:assert/strict');
 const out=process.env.PULSE_TEST_WORK||path.join(require('os').tmpdir(),'Pulse-Family-Audit');fs.mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch({channel:'msedge',headless:true});try{const p=await b.newPage({viewport:{width:1440,height:1000}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(require('url').pathToFileURL(path.resolve(__dirname,'../../Jago-Pulse.html')).href);await p.waitForFunction(()=>window.PulseVisualBrowser&&window.PulseLab);const report=await p.evaluate(async()=>{
  const audit=[],posters=[];let index=0;

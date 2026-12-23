@@ -141,3 +141,11 @@ Tests: musical-style.test.cjs, design-instruments.test.cjs; musical-style-browse
 
 
 Preview budgeting: preview-budget.js is a pure preview-copy policy; do not apply it to export projects. preview-budget-ui.js reuses one local quality selector across main/lab. Run preview-budget.test.cjs and preview-budget-browser.cjs (JAGO_TEST_OUTPUT for evidence). CPU throttle4x is synthetic: report frame times and unchanged authored/export state, not lower-end hardware certification.
+
+## Interface (0.25)
+
+`index.html` holds the bar, menus, layer rail, stage, timeline and the three inspector hosts: tasks, the selected layer or scene, and all layers. Feature modules still create their own controls; `shell.js` runs last and puts each one in its place. `PulseShellMissing` lists any control it could not find and should stay empty. `workspace-ui.js` switches panes. `style.css` holds this studio's own colours and parts.
+
+When `shell.js` moves controls out of a container, that module must listen on the controls themselves and query the document, not the container.
+
+`look.css`, `look.js` and `fonts` are copies of the look shared by every studio. Edit them in `Jago-Suite/Suite/Look` and run `sync.cjs` there. `shell-browser.cjs` checks the interface. Other browser tests load `workspace-driver.cjs`, which opens the panel holding a control before using it.
