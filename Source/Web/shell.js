@@ -94,7 +94,7 @@
   setup.append(find('.briefQuick'), find('.startingPoints'));
   parked.append(setup);
   const createOld = [...create.childNodes];
-  create.append(make('h2', '', 'Create'), intent, row('creationRecipe'), find('creationRecipeDescription'), row('compositionVisualRange'), find('chooseGenerationFamilies'), find('checkedFamilySummary'), report);
+  create.append(make('h2', '', 'Create'), intent, row('creationRecipe'), find('creationRecipeDescription'), row('compositionVisualRange'), find('chooseGenerationFamilies'), find('browseFamilies'), find('checkedFamilySummary'), report);
   card(create, 'Track and length', ['trackSummary', 'pulseReadout', pair('quickAddMusic', 'quickMusicSettings'), '.formatRow', 'lengthSummary', 'loop', sized], true);
   card(create, 'Cuts and transitions', [pair('quickSongPacing', 'quickSongBeats'), 'surpriseCuts', loose('generationTransitions')]);
   card(create, 'Colour', ['generationPaletteRow', 'keepPalette', 'surpriseColourMotion', 'createColourMovement']);
@@ -103,7 +103,7 @@
   create.append(styled, film);
   card(create, 'Change what is here', ['.namedLooks', pair('moreLikeScene', 'relatedFamilies'), 'variationStrength', '.elementSurprises']);
   card(create, 'Keep a direction', ['name', pair('keepDirectionResult', 'myDirections'), pair('saveRecipe', 'loadRecipe'), 'recipeFile']);
-  const flatOnly = card(create, 'Flat artwork from a seed', [note('A second generator for patterns, shapes and type only.'), pair('recipe', 'browseFamilies'), 'currentFamily', 'familyScope', 'collectionChoiceLabel', 'familyVariety', 'familySelection', 'scopeSummary', 'count', 'textMode', 'quickWords', 'seed', 'motionSpeed', 'choreography', 'restraint', 'loopBlend', 'keepDirection', 'generationExplanation', pair('generate', 'surprise'), 'exploreVariations', 'surpriseResult', 'surpriseChanges', 'surpriseKeeps']);
+  const flatOnly = card(create, 'Flat artwork from a seed', [note('A second generator for patterns, shapes and type only.'), 'recipe', 'currentFamily', 'familyScope', 'collectionChoiceLabel', 'familyVariety', 'familySelection', 'scopeSummary', 'count', 'textMode', 'quickWords', 'seed', 'motionSpeed', 'choreography', 'restraint', 'loopBlend', 'keepDirection', 'generationExplanation', pair('generate', 'surprise'), 'exploreVariations', 'surpriseResult', 'surpriseChanges', 'surpriseKeeps']);
   flatOnly.id = 'flatArtwork';
   // What is left are headings and hints the new order has replaced.
   for (const n of createOld) if (n.isConnected && n.parentNode === create && !n.matches?.('.card')) n.matches?.('#generationIntent,#quickSongStatus,#checkedFamilySummary') || parked.append(n);

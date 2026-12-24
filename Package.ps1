@@ -21,7 +21,7 @@ foreach($folder in @('Documentation','Examples','Notices')){Copy-Item -LiteralPa
 Compress-Archive -LiteralPath $browser -DestinationPath (Join-Path $Output 'Jago-Pulse-Browser-v0.25.0-Preview.zip')
 & git -C $PSScriptRoot archive --format=zip ('--output='+(Join-Path $Output 'Jago-Pulse-Source-v0.25.0.zip')) HEAD
 if($LASTEXITCODE -ne 0){throw 'Source archive failed'}
-$manifest=[ordered]@{version='0.27.0';channel='development-preview';commit=(& git -C $PSScriptRoot rev-parse HEAD);files=@{}}
+$manifest=[ordered]@{version='0.28.0';channel='development-preview';commit=(& git -C $PSScriptRoot rev-parse HEAD);files=@{}}
 Get-ChildItem -LiteralPath $Output -File -Filter '*.zip' | ForEach-Object {$manifest.files[$_.Name]=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}
 $manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $Output 'Build-manifest.json') -Encoding UTF8
 Write-Output ('Preview ready: '+$Output)

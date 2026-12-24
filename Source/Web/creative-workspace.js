@@ -3,7 +3,7 @@
 {
 const el=id=>document.getElementById(id),lab=PulseLab,dialog=lab.dialog;
 dialog.querySelector('h2').textContent='Visual workshop';
-el('familyDialog').querySelector('h2').textContent='Browse visuals';
+el('familyDialog').querySelector('h2').textContent='Browse visuals';el('browseFamilies').textContent='Browse visuals…';
 
 el('finishElsewhere').textContent='Send to another studio…';
 const empty=document.createElement('button');empty.id='startVisual';empty.textContent='Build my own';empty.onclick=()=>{if(el('familyDialog').open)el('familyDialog').close();el('experimentalVisuals').click();lab.setComposition(PulseExperimental.normalise({engine:'design',design:{parts:[]},replace:true}));};

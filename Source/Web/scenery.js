@@ -17,7 +17,7 @@ function height(x,z,t,m,look,signal=0){const k=hash(m.seed)*20,zv=z+t*m.travel*1
  return Math.max(.025,(h*valley+breathe+signal*.28*(.5+.5*Math.sin(x*.45+z*.26)**2))*m.relief);
 }
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const d=Math.hypot(...v)||1;return v.map(x=>x/d);};
-function camera(W,H,m,passage=false,drift=0){const U=Math.min(W,H),a=m.angle+drift,eye=passage?[Math.sin(a)*2,2.4+m.elevation*1.3,13]:[Math.sin(a)*20,4+m.elevation*15,Math.cos(a)*20],target=passage?[0,3,-12]:[0,1,0],forward=unit(sub(target,eye)),right=unit(cross(forward,[0,1,0])),up=unit(cross(right,forward)),f=U*(passage?1.12:1.5)*m.lens;return{eye,project(v){const q=sub(v,eye),z=dot(q,forward);return z>.7?[W*.5+dot(q,right)*f/z,H*(.5+(m.horizon-.37)*.7)-dot(q,up)*f/z,z]:null;}};}
+function camera(W,H,m,passage=false,drift=0){const U=Math.min(W,H),a=m.angle+drift,eye=passage?[Math.sin(a)*2,2.4+m.elevation*1.3,13]:[Math.sin(a)*20,4+m.elevation*15,Math.cos(a)*20],target=passage?[0,3,-12]:[0,1,0],forward=unit(sub(target,eye)),right=unit(cross(forward,[0,1,0])),up=unit(cross(right,forward)),f=U*(passage?1.12:1.5)*m.lens;return{eye,raw(v){const q=sub(v,eye),z=dot(q,forward)||1e-6;return[W*.5+dot(q,right)*f/z,H*(.5+(m.horizon-.37)*.7)-dot(q,up)*f/z,z];},project(v){const q=sub(v,eye),z=dot(q,forward);return z>.7?[W*.5+dot(q,right)*f/z,H*(.5+(m.horizon-.37)*.7)-dot(q,up)*f/z,z]:null;}};}
 // A landscape is built in depth, rather than exposed as a rectangular mesh specimen.
 function filamentLandscape(g,p,t,s,E,m){
  const W=p.width,H=p.height,U=Math.min(W,H),clock=E.travel(p,t,s),a=E.signals(p,t,s),bass=a.bass*s.reaction,hit=a.beat*s.reaction,air=a.treble*s.reaction,cs=E.colours(p,t,s),seed=hash(m.seed)*31,alpha=g.globalAlpha;
@@ -98,27 +98,46 @@ function render(g,p,t,s,E){if(s.engine==='field'&&normalise(s.scenery).framing==
   }
  }else{
   // A woven light architecture: volumetric conduits, inset seams and a receding stage.
-  const bands=s.look===0?6:s.look===1?8:14,segments=Math.round(18+m.detail*1.4),sides=m.detail<24?6:m.detail<40?8:12,length=54;
+  const sails=s.look===1,bands=s.look===0?6:sails?8:14,segments=Math.round((18+m.detail*1.4)*(s.look===0?1.8:1.6)),length=56,start=13;
   const path=(band,z)=>{const theta=band/bands*T,zz=z+clock*m.travel*1.4,twist=zz*(s.look===0?.12:s.look===1?.035:.075),a=theta+twist*m.bend*2,rad=3.7+m.opening*2+Math.sin(zz*.18+band*.8)*.45+bass*.24;
    if(s.look===1)return [(band%2?1:-1)*(3.8+Math.sin(zz*.14+Math.floor(band/2))*.8),-.2+Math.floor(band/2)*2.1+Math.cos(zz*.16+band)*.65,z];
    return [Math.cos(a)*rad+Math.sin(zz*.11+theta)*.55,3.4+Math.sin(a)*rad*.72+Math.cos(zz*.14+theta)*m.morph*.45,z];
   };
+  // Each strand is one smooth mesh. Seams, hems and travelling light are coloured into the surface itself,
+  // so nothing lies on top of it to flicker. The graphics card trims whatever passes behind the camera.
+  const [ex,ey,ez]=cam.eye,[lx,ly,lz]=light,pigment=(role,shade,spec,fog,glow,next)=>[0,1,2].map(i=>C(mix(mix(rgb[role%3][i],rgb[next%3][i],glow*.75)*(shade+glow*.35)+spec*130,[7,13,25][i],fog),0,255,0)/255);
+  const air=clock*(m.travel*1.4+m.morph*1.3);
+  const steps=m.detail<24||s.look===0?8:m.detail<44?10:16,seam=.035,columns=sails?[-1,-.9,-.9,-.72,-.5,-.25,0,.25,.5,.72,.9,.9,1].map((u,i)=>({u,trim:i<2||i>10})):[];
+  if(!sails)for(let side=0;side<=steps;side++){const a=side/steps;columns.push({u:a});if(side%Math.round(steps/2)===0&&side<steps)columns.push({u:a,trim:true},{u:a+seam,trim:true},{u:a+seam});}
   for(let band=0;band<bands;band++)for(let strand=0;strand<(s.look===0?3:1);strand++){
-   const rings=[],normals=[],role=band%3;
-   for(let j=0;j<=segments;j++){const z=10-j/segments*length,c=path(band,z),tangent=unit(sub(path(band,z-.05),path(band,z+.05))),right=unit(cross(tangent,[0,1,0])),up=unit(cross(right,tangent)),angle=z*.08+band*.7,rx=(s.look===1?.85:s.look===2?.13:.095)*m.size,ry=(s.look===1?.12:rx),ring=[],ns=[];if(s.look===0){const braid=z*.95+strand/3*T,offset=.25*m.size;for(let i=0;i<3;i++)c[i]+=right[i]*Math.cos(braid)*offset+up[i]*Math.sin(braid)*offset;}
-    for(let side=0;side<=sides;side++){const a=side/sides*T+angle,dx=Math.cos(a)*rx,dy=Math.sin(a)*ry;ring.push(c.map((v,i)=>v+right[i]*dx+up[i]*dy));ns.push(unit(right.map((v,i)=>v*Math.cos(a)/rx+up[i]*Math.sin(a)/ry)));}rings.push(ring);normals.push(ns);
+   const role=band%3,data=[];let before=null;
+   for(let j=0;j<=segments;j++){const z=start-j/segments*length,c=path(band,z),tangent=unit(sub(path(band,z-.05),path(band,z+.05))),right=unit(cross(tangent,[0,1,0])),up=unit(cross(right,tangent)),angle=z*.08+band*.7;
+    if(s.look===0){const braid=z*.95+strand/3*T,offset=.25*m.size;for(let i=0;i<3;i++)c[i]+=right[i]*Math.cos(braid)*offset+up[i]*Math.sin(braid)*offset;}
+    const pulse=Math.exp(-Math.pow((fract((z+clock*m.travel*5)/15+(sails?band*.13:0))-.5)*7,2))*(.3+beat*.45),radius=(s.look===2?.13:.095)*m.size,ca=Math.cos(angle*.6),sa=Math.sin(angle*.6),wide=1.75*m.size,
+     billow=(.55+.3*Math.sin(z*.42+band*1.7-air)+bass*.35)*m.size,ripple=(.05+high*.06)*m.size;
+    const row=columns.map(({u,trim})=>{let x,y,nx,ny;
+     if(sails){const wave=u*5+z*.8-air*1.8+band;x=u*wide;y=billow*(1-u*u)+Math.sin(wave)*ripple;const slope=(-2*u*billow+Math.cos(wave)*5*ripple)/wide,l=Math.hypot(slope,1);nx=-slope/l;ny=1/l;[x,y]=[x*ca-y*sa,x*sa+y*ca];[nx,ny]=[nx*ca-ny*sa,nx*sa+ny*ca];}
+     else{const a=u*T+angle;nx=Math.cos(a);ny=Math.sin(a);x=nx*radius;y=ny*radius;}
+     const n0=right[0]*nx+up[0]*ny,n1=right[1]*nx+up[1]*ny,n2=right[2]*nx+up[2]*ny,px=c[0]+right[0]*x+up[0]*y,py=c[1]+right[1]*x+up[1]*y,pz=c[2]+right[2]*x+up[2]*y,vl=Math.hypot(ex-px,ey-py,ez-pz)||1,vx=(ex-px)/vl,vy=(ey-py)/vl,vz=(ez-pz)/vl,facing=n0*vx+n1*vy+n2*vz,flip=sails&&facing<0?-1:1,hl=Math.hypot(vx+lx,vy+ly,vz+lz)||1;
+     const lit=flip*(n0*lx+n1*ly+n2*lz),spec=Math.pow(Math.max(0,flip*(n0*(vx+lx)+n1*(vy+ly)+n2*(vz+lz))/hl),sails?14:24)*(sails?.3:.7),rim=Math.pow(1-Math.min(1,Math.abs(facing)),3)*.22,
+      // Cloth lets some light through; a cord keeps a soft fill on its dark side.
+      shade=sails?.4+.52*Math.max(0,lit)+.2*Math.max(0,-lit)+rim:.36+.32*(lit*.5+.5)+.42*Math.max(0,lit)+rim;
+     const q=cam.raw([px,py,pz]),fog=C((q[2]-18)/26,0,1,0),alpha=C((50-q[2])/9,0,1,0);
+     return[...q,...pigment(trim?role+1:role,shade*(trim?1.05:1),spec,fog,pulse,role+1),alpha];});
+    if(before)for(let i=0;i<row.length-1;i++)if(columns[i].u!==columns[i+1].u)for(const v of [before[i],before[i+1],row[i],row[i],before[i+1],row[i+1]])for(let k=0;k<7;k++)data.push(v[k]);
+    before=row;
    }
-   for(let j=0;j<segments;j++)for(let side=0;side<sides;side++){face([rings[j][side],rings[j][side+1],rings[j+1][side+1],rings[j+1][side]],role,.85,1,normals[j][side],normals[j][side+1]);}
-   // Longitudinal inlays and short travelling highlights reveal the curvature.
-   for(const side of (s.look===1?Array.from({length:sides},(_,i)=>i):[0,Math.floor(sides/3),Math.floor(sides*2/3)])){line(rings.map(r=>r[side]),role,.6,.4);for(let j=0;j<segments;j++){const z=10-j/segments*length,pulse=Math.exp(-Math.pow((fract((z+clock*m.travel*5)/15)-.5)*7,2));if(pulse>.4)line([rings[j][side],rings[j+1][side]],(role+1)%3,1.4,.35+pulse*(.45+beat*.3));}}
+   queue.push({type:'mesh',d:0,data});
   }
   // Cross-lacing establishes scale and makes the passage read as built structure.
-  for(let j=0;j<20;j++){const z=8-j*2.6,pts=[];for(let band=0;band<=bands;band++){const v=path(band%bands,z);pts.push(v);}line(pts,s.look===2?1:0,.65,.18+high*.12);}
+  if(!sails)for(let j=0;j<20;j++){const z=8-j*2.6,pts=[];for(let band=0;band<=bands;band++){const v=path(band%bands,z);pts.push(v);}line(pts,s.look===2?1:0,.65,.18+high*.12);}
   if(m.ground){for(let lane=-3;lane<=3;lane++){const pts=[];for(let j=0;j<=65;j++){const z=10-j*.9;pts.push([lane*1.1,-1.2,z]);}line(pts,0,.5,.12);}for(let j=0;j<14;j++){const z=10-fract(j/14+clock*m.travel*.014)*54;line([[-4,-1.2,z],[4,-1.2,z]],1,.6,.12);}}
  }
  if(['strata','canopy','field'].includes(s.engine)&&root.PulseScenerySurface?.render(g,W,H,queue,tint)){g.restore();return;}
+ for(let i=queue.length;i--;){if(queue[i].type!=='mesh')continue;const [{data}]=queue.splice(i,1);for(let k=0;k<data.length;k+=21){const q=[0,7,14].map(o=>data.slice(k+o,k+o+3));if(q.some(v=>v[2]<.7))continue;queue.push({type:'fill',q,d:(q[0][2]+q[1][2]+q[2][2])/3,alpha:data[k+6],fill:'rgb('+data.slice(k+3,k+6).map(v=>Math.round(v*255)).join(',')+')'});}}
  queue.sort((a,b)=>b.d-a.d);for(const item of queue){const fog=C((item.d-18)/26,0,1,0);g.globalAlpha=base*(item.alpha??1);
   if(item.type==='face'){g.fillStyle=tint(item.role,item.shade,fog,item.spec);if(item.shadeEnds&&(Math.abs(item.shadeEnds[0].shade-item.shadeEnds[1].shade)+Math.abs(item.shadeEnds[0].spec-item.shadeEnds[1].spec)>.055)&&Math.hypot(item.q[0][0]-item.q[1][0],item.q[0][1]-item.q[1][1])>.01){const gradient=g.createLinearGradient(item.q[0][0],item.q[0][1],item.q[1][0],item.q[1][1]);item.shadeEnds.forEach((v,i)=>gradient.addColorStop(i,tint(item.role,v.shade,fog,v.spec)));g.fillStyle=gradient;}g.beginPath();item.q.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.strokeStyle=g.fillStyle;g.lineWidth=.65*U/540;g.stroke();}
+  else if(item.type==='fill'){g.fillStyle=g.strokeStyle=item.fill;g.lineWidth=.65*U/540;g.beginPath();item.q.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();}
   else if(item.type==='line'){g.strokeStyle=tint(item.role,1,fog);g.lineWidth=item.width*U/540;g.beginPath();item.q.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));if(s.engine==='filament'&&s.glow>0){g.globalAlpha=base*item.alpha*s.glow*.12;g.lineWidth=item.width*U/540*3.5;g.stroke();g.globalAlpha=base*item.alpha;g.lineWidth=item.width*U/540;}g.stroke();}
   else if(item.type==='dot'){g.fillStyle=tint(item.role,1.25,fog);g.beginPath();g.arc(item.q[0],item.q[1],Math.max(.2,item.r),0,T);g.fill();}
   else if(item.type==='shadow'){g.fillStyle='#01040a';g.beginPath();g.ellipse(item.q[0],item.q[1],item.r*1.15,item.r*.45,0,0,T);g.fill();}
