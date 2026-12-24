@@ -119,9 +119,9 @@
       const wave = (m, x, y) => { if (look === 2) { const r = Math.hypot(x, y), a = Math.atan2(y, x); return Math.cos(r * Math.PI * (m[1] * 0.55 + 0.6)) * 0.8 + Math.cos(a * (m[0] + 2)) * r * 0.9; } const P = Math.PI / 2; return Math.cos(m[0] * P * (x + 1)) * Math.cos(m[1] * P * (y + 1)) - Math.cos(m[1] * P * (x + 1)) * Math.cos(m[0] * P * (y + 1)); };
       const height = (x, y) => (move >= 1 ? wave(m2, x, y) : mix(wave(m1, x, y), wave(m2, x, y), move));
       if (look === 1) {
-        const step = U / Math.round(26 + detail * 26);
+        const step = U / Math.round(26 + detail * 26), swing = 0.55 + 0.45 * Math.abs(Math.cos(t * 1.4 + bar)) + hit * 0.25; // Never fully still, so the plate is never blank.
         for (let y = step / 2 + ((H / 2) % step) - step; y < H + step; y += step) for (let x = step / 2 + ((W / 2) % step) - step; x < W + step; x += step) {
-          const v = height((x - W / 2) / wide, (y - H / 2) / wide) * Math.cos(t * 1.4 + bar), r = Math.abs(v) * step * (0.36 + slow[1] * 0.22);
+          const v = height((x - W / 2) / wide, (y - H / 2) / wide) * swing, r = Math.abs(v) * step * (0.36 + slow[1] * 0.22);
           if (r < step * 0.03) continue; g.globalAlpha = A * (0.45 + 0.55 * clamp(Math.abs(v))); g.fillStyle = v > 0 ? c : d; g.beginPath(); g.arc(x, y, r, 0, T); g.fill();
         }
       } else {

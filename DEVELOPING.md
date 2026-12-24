@@ -164,3 +164,4 @@ When `shell.js` moves controls out of a container, that module must listen on th
 - beat-fields.js: five families drawn from the last few beats (Shockwaves, Light wall, Beat confetti, Sunburst, Poster shapes).
 - picture-fx.js and picture-ui.js: treatments for imported pictures, and the drop-a-picture route. The picture itself is never changed. `PulsePicture.scenes` cuts a whole film to the beat.
 - Source/make-examples.cjs writes every drawn example. Run it after changing how films are generated; keep examples to things the gallery preview cannot show.
+- living-fields.js: second drawings of the Cellular, Orbital lattice, Chromatic blobs, Ink blooms, Falling sparks and Branching families, plus denser particle ribbons and orbits. It wraps the earlier painters. It needs `presence > 0`; cells also need `cellTreatment: 'living'`, and particles, orbits and orbiting letters need the layer flag `redraw`, which new films get in `catalogue.js`.
