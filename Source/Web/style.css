@@ -418,3 +418,16 @@ dialog .familyPreviewButton{padding:0 0 6px}
 .pictureVeil[hidden]{display:none}.pictureVeil strong{font-size:34px}.pictureVeil span{font-size:15px}
 #pictureDialog{width:min(520px,92vw)}.pictureStrip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:12px 0}.pictureStrip img{width:100%;height:190px;object-fit:contain;background:#14101f;border-radius:8px}
 .pictureChoices{display:grid;gap:8px;margin-top:12px}#pictureCard button{width:100%;margin-bottom:8px}
+#lyricTap{width:min(720px,94vw)}
+#tapStage{text-align:center}
+#tapBefore,#tapAfter{min-height:1.5em;opacity:.55;margin:8px 0;font-size:18px}
+#tapNow{min-height:2.6em;margin:6px 0;font-size:34px;font-weight:700;line-height:1.3;display:grid;place-content:center;grid-auto-flow:column;gap:.3em;flex-wrap:wrap}
+#tapNow:has(span,b){display:block}
+#tapNow b{color:#14202a;background:#ffc53a;border-radius:8px;padding:0 .2em}
+#tapNow .done{opacity:.45}
+#tapBar{height:6px;border-radius:3px;background:var(--j-well);overflow:hidden}
+#tapBar i{display:block;height:100%;width:0;background:var(--j-pick)}
+#tapPad{width:100%;height:110px;max-height:none;margin-bottom:12px;padding:30px;font-size:26px;touch-action:none;user-select:none}
+#tapPad:active{transform:scale(.985)}
+.pickerFilters>*{margin-top:0;margin-bottom:0}
+.pickerFilters>select{flex:0 1 160px;min-width:0}
