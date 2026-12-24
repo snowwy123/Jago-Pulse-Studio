@@ -21,6 +21,9 @@ float cloudDensity(vec3 pos){
 }
 vec3 auroralVolume(vec2 screen){
  vec3 ray=normalize(vec3(screen.x,screen.y+.30,1.)),sum=vec3(0.);float phase=time*.035;
+ // The curtain takes the two most colourful roles, so a cream or white role never bleaches it.
+ vec3 vivid;for(int i=0;i<3;i++){vec3 q=palette[i];vivid[i]=max(q.r,max(q.g,q.b))-min(q.r,min(q.g,q.b));}
+ vec3 hem1=vivid.x>.3?palette[0]:vivid.z>=vivid.y?palette[2]:palette[1],hem2=vivid.x>.3?palette[2]:vivid.z>=vivid.y?palette[1]:palette[2];if(hem1.r>hem2.r){vec3 swap=hem1;hem1=hem2;hem2=swap;}
  for(int step=0;step<64;step++){
   float distance=1.+float(step)*.35;vec3 pos=ray*distance;
   if(pos.y<.7||pos.y>9.)continue;
@@ -33,11 +36,11 @@ vec3 auroralVolume(vec2 screen){
    float fibres=noise(vec3(rx*(26.+detail*12.),j+seed,4.))*.7+noise(vec3(rx*83.,j,seed))*.3;
    float profile=smoothstep(-.1,.22,y)*exp(-max(0.,y)/(upper*.25))*(1.-smoothstep(upper*.7,upper,y));
    float auroraPatch=smoothstep(.24,.68,noise(vec3(x*.85+phase*.2,j+seed,3.)));float hem=exp(-pow(y/.16,2.))*.10;
-   vec3 pigment=mix(palette[0],palette[2],smoothstep(.3,3.8,y)*.65);
+   vec3 pigment=mix(hem1,hem2,smoothstep(.3,3.8,y)*.65);
    sum+=pigment*sheet*(profile*(.30+pow(fibres,3.)*.42)*(.08+auroraPatch*1.05)+hem*auroraPatch)*(.48+cloud*.55+bass*.12)*(1.-j*.22);
   }
  }
- return sum;
+ return sum/(1.+.75*max(sum.r,max(sum.g,sum.b)));
 }
 void main(){float aspect=resolution.x/resolution.y;float framing=family==0&&look>=1&&look<=4?min(1.,aspect)*(look==1?min(1.,.48/(.27*ringOuter)):1.):1.;vec2 p=(uv-.5)*vec2(aspect,1.)/(scale*framing);p+=vec2(sin(time*.035),cos(time*.027))*drift*.13;float r=length(p),ang=atan(p.y,p.x);vec3 col=vec3(.003,.005,.015),st=starfield(p);float tm=time*.12;
 if(family==0){col+=st;
@@ -97,6 +100,8 @@ else{
   float opacity=1.-exp(-density*.28);volume+=c*opacity*trans;trans*=1.-opacity;if(trans<.018)break;
  }
  col=background*trans+volume;
+ if(storm&&rd.y<0.&&transparent<.5){float far=.35/max(.002,-rd.y);vec2 at=vec2(rd.x*far,far+time*.02);float swell=noise(vec3(at.x*2.2,at.y*9.,time*.25+seed))*.6+noise(vec3(at.x*7.,at.y*26.,time*.5))*.4;float haze=exp(-far*.11);vec3 water=vec3(.006,.012,.02)+palette[0]*.03+(palette[2]*.10+vec3(.03))*pow(swell,3.)*(1.+beat*.6);col=mix(background*.55,water,haze);}
+ if(storm&&rd.y>=0.){float rain=noise(vec3(p.x*9.+p.y*1.6,seed,1.));col*=1.-.35*smoothstep(.5,.8,rain)*smoothstep(.3,.0,rd.y);}
  if(storm){float shaft=exp(-pow((p.x+.18)*18.,2.))*exp(-abs(p.y+.05)*4.);col+=palette[2]*shaft*beat*.055;}
 
 }}

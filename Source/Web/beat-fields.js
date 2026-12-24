@@ -58,6 +58,7 @@
         g.beginPath();
         if (look === 1) for (let k = 0; k <= 6; k++) { const a = (k / 6) * T + turn; k ? g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : g.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
         else g.arc(x, y, r, 0, T);
+        g.closePath();
       };
       const origin = (b) => (look === 2 ? [W * (0.18 + 0.64 * rnd(b.index * 3 + seed)), H * (0.2 + 0.6 * rnd(b.index * 5 + seed + 9))] : [cx, cy]);
       for (const b of beats(life).reverse()) {

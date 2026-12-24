@@ -20,8 +20,8 @@ if(s.engine==='sculpture'){
  }
  curves.sort((a,b)=>b.depth-a.depth);for(const c of curves){const fade=.62-c.depth*.08;const colour=cs[Math.min(2,Math.floor(c.index/(ribs/3)))],weight=m.width*unit/540;line(c.pts,colour,weight*(m.surface==='ribbons'?2+bass*2:.55+high*.8),Math.max(.12,Math.min(.8,fade))*(m.surface==='beads'?.3:1));if(m.surface==='beads'){g.fillStyle=colour;g.globalAlpha=alpha*.8;for(let k=c.index%6;k<c.pts.length;k+=8){g.beginPath();g.arc?.(c.pts[k][0],c.pts[k][1],weight*(.9+beat*.7),0,TAU);g.fill?.();}}if(c.index%9===0)line(c.pts,cs[2],m.width*.5,.5+beat*.3);}
 }else{
- g.rotate(m.tilt*.2);const rows=Math.round((s.look===1?36:18)+s.density*(s.look===1?46:36)),steps=100,span=Math.max(W,H)*.8;
- for(let layer=0;layer<(s.look===1?2:3);layer++){g.save();g.rotate((s.look===1?layer*(.05+Math.sin(clock*.08)*.035):s.look===2?layer*.015:layer*Math.PI/2.1)+m.rotation*clock*.07);for(let row=-rows;row<=rows;row++){const pts=[],offset=row/rows*span*.7;for(let k=0;k<=steps;k++){const x=(k/steps-.5)*span*2,n=x/unit,y=offset/unit;let X=x,Y=offset;
+ g.rotate(m.tilt*.2);const reach=Math.max(.7,.74/m.spread),rows=Math.round(((s.look===1?36:18)+s.density*(s.look===1?46:36))*reach/.7),steps=100,span=Math.max(W,H)*.8;
+ for(let layer=0;layer<(s.look===1?2:3);layer++){g.save();g.rotate((s.look===1?layer*(.05+Math.sin(clock*.08)*.035):s.look===2?layer*.015:layer*Math.PI/2.1)+m.rotation*clock*.07);for(let row=-rows;row<=rows;row++){const pts=[],offset=row/rows*span*reach;for(let k=0;k<=steps;k++){const x=(k/steps-.5)*span*2,n=x/unit,y=offset/unit;let X=x,Y=offset;
  if(s.look===0){const wave=Math.sin(n*(6+m.lobes)+clock*.25+layer)*Math.cos(y*4-clock*.17);Y+=wave*unit*(.025+m.twist*.035+bass*.035);X+=Math.sin(y*8+clock*.12)*unit*s.distortion*.035;}
  else if(s.look===1){const r=Math.hypot(n,y),angle=Math.atan2(y,n)+m.twist*Math.sin(r*(2+m.lobes)-clock*.15)*.3;X=Math.cos(angle)*r*unit;Y=Math.sin(angle)*r*unit+Math.sin(n*7+clock*.15+layer)*unit*.02;}
  else if(s.look===3){const a=Math.atan2(y,n),r=Math.hypot(n,y);X+=Math.sin(a*m.lobes-clock*.4)*r*unit*.06*m.twist;Y+=Math.cos(r*12-clock*.3+layer)*unit*(.04+bass*.02);}
