@@ -459,20 +459,23 @@
   document.body.append(shelf);
   const openExample = (name) => {
     shelf.close();
-    by('examples').value = name;
-    by('examples').dispatchEvent(new Event('change', { bubbles: true }));
+    PulseExampleShelf.open(name);
   };
   by('menuExamples').onclick = () => {
-    shelfList.replaceChildren();
-    for (const node of by('examples').children) {
-      const options = node.matches('optgroup') ? [...node.children] : node.value ? [node] : [];
-      if (node.matches('optgroup')) shelfList.append(make('h3', '', node.label));
-      for (const o of options) {
-        const b = make('button', '', o.textContent);
-        b.onclick = () => openExample(o.value);
-        shelfList.append(b);
+    if (!shelfList.childElementCount)
+      for (const [title, names] of PulseExampleShelf.groups) {
+        shelfList.append(make('h3', '', title));
+        for (const name of names) {
+          const card = make('button', 'shelfCard'),
+            still = make('img');
+          still.alt = '';
+          still.loading = 'lazy';
+          still.src = PulseExampleShelf.stills[name] || '';
+          card.append(still, make('span', '', PulseExampleShelf.plain(name)));
+          card.onclick = () => openExample(name);
+          shelfList.append(card);
+        }
       }
-    }
     shelf.showModal();
   };
 
