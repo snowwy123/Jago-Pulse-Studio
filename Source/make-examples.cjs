@@ -33,8 +33,11 @@ film('Paper party', [['Poster shapes', 'Sharp cuts', 2], ['Beat confetti', 'Cut-
 film('Low end', [['Spectral landscape', 'Spectral waterfall', 7], ['Light trails', 'Electric threads', 7], ['Resonant bars', 'Mirrored reeds', 7], ['Contour horizon', 'Layered horizon', 7]], { seconds: 6, transition: 'dissolve', beatPunch: 0.4 });
 film('Acid lines', [['Moiré interference', 'Circular interference', 6], ['Light wall', 'Signal scroll', 6], ['Optical tunnel', 'Offset portals', 6], ['Tessellated prisms', 'Isometric city', 6], ['Shockwaves', 'Hex impact', 6], ['Kaleidoscope', 'Prism facets', 6]]);
 film('Warm strobes', [['Sunburst', 'Corner rays', 5], ['Beat confetti', 'Paper cannons', 5], ['Prismatic beams', 'Stage fan', 5], ['Light wall', 'Checker flash', 5], ['Soft light', 'Glass planes', 5], ['Shockwaves', 'Wandering hits', 5]]);
+film('Endless floor', [['Truchet paths', 'Looping pipes', 4], ['Packed circles', 'Record crate', 4], ['Endless tilings', 'Circle limit', 4], ['Truchet paths', 'Triple track', 4], ['Packed circles', 'Planets', 4], ['Endless tilings', 'Unrolled strip', 4]]);
+
 
 // Slow and ambient
+film('Sand and string', [['Chladni plates', 'Sand on brass', 5], ['Harmonograph', 'Rotary figure', 5], ['Strange attractors', 'Drifting silk', 5], ['Sunflower spirals', 'Seed head', 5], ['Chladni plates', 'Round plate', 5], ['Strange attractors', 'Butterfly', 5]], { seconds: 8, transition: 'dissolve', transitionLength: 1.2, beatPunch: 0.25 });
 film('Afterglow', [['Soft light', 'Defocused lights', 5], ['Light leaks', 'Warm exposure', 5], ['Soft light', 'Luminous rings', 5]], { seconds: 6, transition: 'dissolve', transitionLength: 1.5, loop: true, loopBlend: 1, beatPunch: 0.15 });
 film('Tide and drift', [['Aurora curtains', 'Veil', 6], ['Waveform ribbons', 'Amplitude silk', 6], ['Ink blooms', 'Watercolour bloom', 6], ['Ribbon helix', 'Braided helix', 6]], { seconds: 6, transition: 'dissolve', transitionLength: 1.5, beatPunch: 0.15 });
 

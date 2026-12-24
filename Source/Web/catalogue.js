@@ -55,6 +55,13 @@ add('Light wall',3,'lightwall',['Level wall','Checker flash','Signal scroll'],'b
 add('Beat confetti',3,'confetti',['Dot burst','Paper cannons','Cut-paper pops'],'beat particles party');
 add('Sunburst',1,'sunburst',['Rising sun','Strobe wheel','Corner rays'],'beat rays poster bold');
 add('Poster shapes',4,'poster',['Round cuts','Sharp cuts','Arc stacks'],'beat geometric bauhaus bold');
+add('Strange attractors',2,'attractor',['Drifting silk','Folded veil','Butterfly'],'chaos lines smoke mathematical');
+add('Chladni plates',3,'chladni',['Sand on brass','Standing waves','Round plate'],'beat sound sand physics');
+add('Sunflower spirals',2,'sunflower',['Seed head','Petal spiral','Dot galaxy'],'spiral dots botanical golden');
+add('Harmonograph',1,'harmonograph',['Slow pendulum','Rotary figure','Thread drawing'],'line drawing curves pendulum');
+add('Endless tilings',1,'hyperbolic',['Circle limit','Seven petals','Unrolled strip'],'hyperbolic escher tiles geometry');
+add('Truchet paths',4,'truchet',['Looping pipes','Diagonal maze','Triple track'],'beat tiles maze print');
+add('Packed circles',4,'packing',['Planets','Record crate','Spinning pies'],'circles beat pattern bold');
 const byName=Object.fromEntries(families.map(f=>[f.name,f]));
 function hash(s){let n=2166136261;for(const c of String(s))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
 function look(f,id,seed=''){return f.looks.find(v=>v.id===id)||f.looks[hash(seed)%f.looks.length];}

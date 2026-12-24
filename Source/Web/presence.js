@@ -5,7 +5,7 @@
   const Analysis = typeof module !== 'undefined' ? require('./analysis.js') : root.PulseAnalysis;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, Number(v) || 0));
   // How far each drawn look may thicken. Close-set lines need their gaps; soft light only needs the glow.
-  const LINES = { trails: 1, filaments: 1.6, aurora: 1, spirals: 2.4, curl: 1.8, branches: 1.2, ripples: 1.6, spectrum: 1.3, scope: 1.8, radial: 1.8, waveform: 1, waves: 1.3, contours: 1.2, horizon: 1.3, particles: 2, lattice: 2, helix: 1.4, corridor: 2.4, sparks: 2, fans: 1.3, tunnel: 0.4, moire: 0.35, discs: 0.35, rings: 0.6, beams: 0, shockwaves: 0, poster: 0, sunburst: 0, lightwall: 0, confetti: 0, leaks: 0, haze: 0, bokeh: 0, bars: 0 };
+  const LINES = { trails: 1, filaments: 1.6, aurora: 1, spirals: 2.4, curl: 1.8, branches: 1.2, ripples: 1.6, spectrum: 1.3, scope: 1.8, radial: 1.8, waveform: 1, waves: 1.3, contours: 1.2, horizon: 1.3, particles: 2, lattice: 2, helix: 1.4, corridor: 2.4, sparks: 2, fans: 1.3, tunnel: 0.4, moire: 0.35, discs: 0.35, rings: 0.6, beams: 0, shockwaves: 0, poster: 0, sunburst: 0, lightwall: 0, confetti: 0, leaks: 0, haze: 0, bokeh: 0, bars: 0, attractor: 0, truchet: 0, chladni: 0, packing: 0, sunflower: 0, harmonograph: 0.8, hyperbolic: 0 };
   // Engines whose quieter looks read too dark on a normal screen.
   const DIM = { interference: 0.9, lattice: 0.6, flight: 1, filament: 0.45, ribbon: 0.35, prism: 0.35, sculpture: 0.6, terrain: 0.45, tunnel: 0.3 };
   const OWN_LIGHT = ['chamber', 'flow', 'feedback'];
