@@ -75,7 +75,11 @@
       const columns = (look === 0 ? 6 : look === 1 ? 13 : 8) + density * (look === 1 ? 9 : 5), cell = W / columns, sites = [];
       for (let row = -2; row <= H / cell + 2; row++) for (let col = -2; col <= columns + 2; col++) {
         const id = col + row * 71 + seed, loose = look === 1 ? 0.62 : 0.78;
-        sites.push({ id, x: (col + 0.5 + (row & 1) * 0.5 + (rnd(id) - 0.5) * loose + Math.sin(t * 0.32 + id * 2.1) * 0.13) * cell, y: (row + 0.5 + (rnd(id + 47) - 0.5) * loose + Math.cos(t * 0.27 + id * 1.7) * 0.13) * cell });
+        // Every centre roams well past its own place, so shared edges slide, pieces swell and shrink, and neighbours change over. A beat shoves them.
+        const roam = look === 1 ? 0.62 : look === 2 ? 0.5 : 0.3, a = t * (0.42 + rnd(id + 21) * 0.5) + id * 2.1, b = t * (0.38 + rnd(id + 33) * 0.46) + id * 1.7;
+        const x = (col + 0.5 + (row & 1) * 0.5 + (rnd(id) - 0.5) * loose + Math.sin(a) * roam) * cell, y = (row + 0.5 + (rnd(id + 47) - 0.5) * loose + Math.cos(b) * roam) * cell, r = Math.hypot(x - cx, y - cy) || 1;
+        let shove = 0; for (const h of hits) { const u = (r / (Math.hypot(W, H) * 0.55) - h.age * 1.05) / 0.2; shove += Math.exp(-u * u) * h.strength * (1 - h.age / 1.7); }
+        shove = clamp(shove) * calm * cell * 0.34; sites.push({ id, x: x + ((x - cx) / r) * shove, y: y + ((y - cy) / r) * shove });
       }
       const cells = voronoi(sites, W, H, cell), far = Math.hypot(W, H) * 0.55;
       // A beat travels outwards as light, and every cell also listens to its own part of the sound.
@@ -237,7 +241,7 @@
     g.restore(); return true;
   }
 
-  const api = { draw, wants, particles, orbits, kinds };
+  const api = { draw, wants, particles, orbits, kinds, above };
   if (node) { module.exports = api; return; }
   root.PulseLivingFields = api;
   for (const one of [root.PulseVocabulary, root.PulseFields, root.PulseNewFields]) { const before = one.paint; one.paint = (g, l, p, t, r) => (wants(l, p) ? draw(g, l, p, t, r) : before(g, l, p, t, r)); }

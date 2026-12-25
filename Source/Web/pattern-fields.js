@@ -84,7 +84,7 @@
           let x = 0.1, y = 0.1;
           for (let i = 0; i < count; i++) {
             const X = look ? Math.sin(A1 * y) - Math.cos(B1 * x) : Math.sin(A1 * y) + C1 * Math.cos(A1 * x), Y = look ? Math.sin(C1 * x) - Math.cos(D1 * y) : Math.sin(B1 * x) + D1 * Math.cos(B1 * y), v = clamp(Math.hypot(X - x, Y - y) / 3.2);
-            x = X; y = Y; if (i > 60) put(ox + (x - mx) * kx, oy + (y - my) * ky, v);
+            x = X; y = Y; if (look && i % 24 === 0) { x += (rnd(i * 0.013) - 0.5) * 0.9; y += (rnd(i * 0.017 + 3) - 0.5) * 0.9; } if (i > 60 && (!look || i % 24 > 2)) put(ox + (x - mx) * kx, oy + (y - my) * ky, v);
           }
         }
         const top = Math.log(1 + count / (w * h) * 22);
