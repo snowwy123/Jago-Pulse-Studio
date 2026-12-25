@@ -167,3 +167,12 @@ When `shell.js` moves controls out of a container, that module must listen on th
 - picture-depth.js and depth-ui.js: painted depth. The asset's `depth` holds the painted shapes, the layer's `apart` holds how they move and what the music treats. (`layer.depth` is an older, unrelated setting.)
 - Source/make-examples.cjs writes every drawn example. Run it after changing how films are generated; keep examples to things the gallery preview cannot show.
 - living-fields.js: second drawings of the Cellular, Orbital lattice, Chromatic blobs, Ink blooms, Falling sparks and Branching families, plus denser particle ribbons and orbits. It wraps the earlier painters. It needs `presence > 0`; cells also need `cellTreatment: 'living'`, and particles, orbits and orbiting letters need the layer flag `redraw`, which new films get in `catalogue.js`.
+
+## Visual library, workshop and song films (0.36)
+
+- renewed-looks.js: third drawings of the light, haze, aurora, stream, terrain and tunnel looks. Held behind `presence > 0`, like living-fields.js. pattern-fields.js, forms.js, style-atlas.js, depth-engine.js and type-language.js carry their own redrawn looks behind the same test.
+- Original flow draws with its current renderer only when `flow.drawing === 2`. New scenes get it; saved ones without it keep the old picture.
+- design-engine.js is the Build your own engine: `parts` (up to 40, each with copies, trail, orbit and up to six music `links`) and one `stage` (backdrop, mirrors, echoes, camera). `starters` are the finished designs, `invent` makes a new one and `vary` moves an existing one. design-ui.js is its panel, with its own undo.
+- Tools/make-music-examples.cjs plans the films that follow a song: one place, palette and cutting speed per section. It leaves the recordings alone. `import <hits.json>` assembles Long way up from its Sound files.
+- music-controls.js: section colours now reach a look's `secondColour` too, in films with `presence > 0`.
+- Checks: workshop.test.cjs, visual-library-browser.cjs, sound-music-examples-browser.cjs.

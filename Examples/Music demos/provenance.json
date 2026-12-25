@@ -3,6 +3,18 @@
   "licence": "Original Jago synthesis; supplied for personal and commercial creative use under the suite licence.",
   "examples": [
     {
+      "id": "long-way-up",
+      "name": "Long way up",
+      "duration": 60.89552238805971,
+      "tempo": 134,
+      "sampleRate": 44100,
+      "channels": 2,
+      "sections": 6,
+      "cues": 427,
+      "scenes": 31,
+      "source": "Original Sound synthesis; arranged sections (including a hand-written drum rise) and actual scheduled drum events"
+    },
+    {
       "id": "afterglow-drive",
       "name": "Afterglow drive",
       "duration": 24,
@@ -17,7 +29,7 @@
       },
       "sections": 6,
       "cues": 136,
-      "scenes": 10,
+      "scenes": 14,
       "source": "Original Sound example synthesis; authored sections and actual scheduled drum events"
     },
     {
@@ -35,7 +47,7 @@
       },
       "sections": 6,
       "cues": 111,
-      "scenes": 6,
+      "scenes": 8,
       "source": "Original Sound example synthesis; authored sections and actual scheduled drum events"
     }
   ]

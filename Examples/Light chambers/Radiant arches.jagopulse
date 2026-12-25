@@ -205,9 +205,26 @@
           "rotation": 0.2
         },
         "design": {
-          "parts": []
+          "parts": [],
+          "stage": {
+            "mirror": "none",
+            "segments": 8,
+            "mirrorTurn": 0,
+            "backdrop": "film",
+            "backdropRole": 0,
+            "backdropStrength": 0.35,
+            "echoes": 0,
+            "echoScale": 0.86,
+            "echoTurn": 0,
+            "echoDelay": 0.12,
+            "echoFade": 0.78,
+            "zoom": 0,
+            "turn": 0,
+            "rock": 0
+          }
         },
         "flow": {
+          "drawing": 2,
           "seed": "pulse-flow",
           "field": "lattice",
           "persistence": 0.84,

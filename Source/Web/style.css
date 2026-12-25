@@ -459,4 +459,3 @@ dialog .familyPreviewButton{padding:0 0 6px}
 #designBuilder .partTools{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}#designBuilder .partTools button{padding-inline:2px}
 .linkSets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#designBuilder .linkSets button{flex:1 1 28%;width:auto;margin:0}
 .linkList{display:grid;gap:8px;margin-bottom:8px}.linkRow{display:grid;grid-template-columns:1fr 1fr 36px;gap:6px;align-items:center}.linkRow input{grid-column:1/3}#designBuilder .linkRow button{margin:0;grid-row:1/3;grid-column:3;height:100%}
-#experimentalDialog:has(#designBuilder:not([hidden])) :is(#expExplore,#labExploreChoices){display:none}

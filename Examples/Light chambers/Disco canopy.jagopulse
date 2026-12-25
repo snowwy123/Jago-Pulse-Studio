@@ -205,17 +205,34 @@
           "rotation": 0.2
         },
         "design": {
-          "parts": []
+          "parts": [],
+          "stage": {
+            "mirror": "none",
+            "segments": 8,
+            "mirrorTurn": 0,
+            "backdrop": "film",
+            "backdropRole": 0,
+            "backdropStrength": 0.35,
+            "echoes": 0,
+            "echoScale": 0.86,
+            "echoTurn": 0,
+            "echoDelay": 0.12,
+            "echoFade": 0.78,
+            "zoom": 0,
+            "turn": 0,
+            "rock": 0
+          }
         },
         "flow": {
+          "drawing": 2,
           "seed": "pulse-flow",
           "field": "lattice",
           "persistence": 0.92,
           "pattern": 0,
-          "input": 1,
-          "exposure": 4.5,
+          "input": 0.6,
+          "exposure": 3.4,
           "flow": 0.7,
-          "twist": 0.5,
+          "twist": 0.35,
           "edge": 0.8,
           "diffusion": 0.06,
           "symmetry": 2,
@@ -231,7 +248,7 @@
           "filament": 0.5,
           "echo": 0,
           "echoScale": 1.05,
-          "chromatic": 0.3,
+          "chromatic": 0.12,
           "tone": "light",
           "audioShape": "none",
           "audioStrength": 0.4,

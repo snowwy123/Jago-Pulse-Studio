@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   const groups = [
+    ['Films that follow a song', ['Sound + Pulse / Long way up', 'Sound + Pulse / Afterglow drive', 'Sound + Pulse / Window seat']],
     ['Made for a beat', ['Four on the floor', 'Paper party', 'Acid lines', 'Warm strobes', 'Low end', 'Graphic groove']],
     ['Words and posters', ['Loud words', 'Out tonight', 'Make room', 'Words in motion', 'Layered · Coast radio']],
     ['From one picture', ['One picture, six ways']],
@@ -12,8 +13,8 @@
     ['Space', ['Space · Signal and gravity', 'Space · Quiet orbit']],
     ['Scenery', ['Scenery · Filament ravines', 'Scenery · Sculpted strata', 'Scenery · Woven passages', 'Experimental · Neon transit']],
     ['Drawn collections', ['Optical journey', 'Optical architecture', 'Paper rhythm', 'After hours', 'Afterglow', 'Tide and drift']],
-    ['Light and pattern', ['Original · Feedback atlas', 'Original · Colour instruments', 'Experimental · Living contours', 'Build your own · Orbit emblem']],
-    ['Made with music from Sound', ['Sound + Pulse / Afterglow drive', 'Sound + Pulse / Window seat']],
+    ['Light and pattern', ['Original · Feedback atlas', 'Original · Colour instruments', 'Experimental · Living contours']],
+    ['Built in the workshop', ['Build your own · Record night', 'Build your own · City lights', 'Build your own · Orbit emblem']],
   ];
   const plain = (name) => name.replace(/^[^/·]+ [/·] /, '');
   const stills = window.PulseExampleStills || {};
