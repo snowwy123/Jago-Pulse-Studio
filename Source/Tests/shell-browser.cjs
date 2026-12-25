@@ -6,7 +6,7 @@ const { chromium } = require(process.env.PULSE_PLAYWRIGHT || 'playwright'), path
     const p = await b.newPage({ viewport: { width: 1440, height: 900 } }), errors = [], requests = [];
     p.on('pageerror', (e) => errors.push(e.stack));
     p.on('request', (r) => /^https?:/.test(r.url()) && requests.push(r.url()));
-    p.on('dialog', (d) => d.accept());
+    require('./answer.cjs')(p);p.on('dialog', (d) => d.accept());
     await p.goto(require('node:url').pathToFileURL(path.join(root, 'index.html')).href);
     await p.waitForFunction(() => window.pulseShellReady);
     await p.waitForTimeout(600);

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict'), path = require('node:path'), { chr
   try {
     const p = await b.newPage({ viewport: { width: 1400, height: 900 } }), errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
-    p.on('dialog', (d) => d.accept());
+    require('./answer.cjs')(p);p.on('dialog', (d) => d.accept());
     await p.goto('file:///' + path.resolve(__dirname, '../../index.html').replace(/\\/g, '/'));
     await p.waitForFunction(() => window.pulseShellReady);
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));

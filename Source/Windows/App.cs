@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 using System;using System.IO;using System.Drawing;using System.Windows.Forms;using Microsoft.Web.WebView2.Core;using Microsoft.Web.WebView2.WinForms;
-[assembly:System.Reflection.AssemblyTitle("Jago Pulse")][assembly:System.Reflection.AssemblyProduct("Jago Pulse")][assembly:System.Reflection.AssemblyVersion("0.33.0.0")]
+[assembly:System.Reflection.AssemblyTitle("Jago Pulse")][assembly:System.Reflection.AssemblyProduct("Jago Pulse")][assembly:System.Reflection.AssemblyVersion("0.34.0.0")]
 static class Program {
  internal static string Check,TransferTest;internal static bool SpeechCheck;[STAThread]static void Main(string[] args){if(JagoSendBootstrap.Forward("pulse",args))return;TransferTest=JagoSendBootstrap.Argument(args,"--suite-test");if(args.Length==2&&(args[0]=="--check"||args[0]=="--speech-check")){Check=Path.GetFullPath(args[1]);SpeechCheck=args[0]=="--speech-check";}Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new PulseWindow());}
 }

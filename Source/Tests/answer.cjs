@@ -1,0 +1,2 @@
+// The studio asks its questions in its own box. Tests that are about something else agree to them, as they did with the browser's.
+module.exports=page=>page.addInitScript(()=>{const look=()=>{const box=document.querySelector('dialog.lookAsk');if(box&&!box.querySelector('input'))box.querySelector('.primary').click()};const start=()=>new MutationObserver(()=>setTimeout(look)).observe(document.documentElement,{childList:true,subtree:true});document.documentElement?start():addEventListener('DOMContentLoaded',start)});
