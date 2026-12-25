@@ -75,6 +75,15 @@ vec3 discLight(vec3 p,vec3 dir,float r,float inner,float outer,out float cover){
  float body=smoothstep(.28,.95,grain)*rings;cover=clamp(edge*(body*1.35+.12),0.,1.)*c2;
  vec3 warm=mix(vec3(1.,.34,.08),vec3(1.,.80,.50),clamp(heat*.95*dop,0.,1.)),own=mix(palette[1]*palette[1]*1.3,mix(palette[2],palette[0],.35),clamp(heat*1.1,0.,1.));
  return mix(warm,own,tint)*(heat*3.1*body+.05+pulse*1.6)*beam*(1.+bass*.4)*edge;}
+#if LOOK==2
+// The hole drifts across a bright band of stars, so there is something for it to bend into a ring.
+vec3 galaxy(vec3 d){vec3 axis=normalize(vec3(-.35,.74,.56)),side=normalize(cross(axis,vec3(0.,0.,1.)));float high=dot(d,axis),along=atan(dot(d,side),dot(d,cross(axis,side)));
+ vec3 q=d*3.1+seed;float broad=fbm(q),fine=fbm(q*2.7+broad*1.6),bend=high+(broad-.5)*.22;
+ float band=exp(-bend*bend*22.),core=exp(-bend*bend*70.),knots=pow(clamp(fine*1.25-.18,0.,1.),2.2),lane=smoothstep(.42,.70,fbm(q*1.05+vec3(7.,2.,4.)))*exp(-pow(bend-.02,2.)*120.);
+ vec3 cool=mix(vec3(.20,.36,.95),palette[1]*palette[1]*1.3,tint),warm=mix(vec3(1.,.72,.46),palette[2],tint),rose=mix(vec3(.95,.25,.50),palette[0],tint);
+ vec3 c=cool*band*(.22+knots*1.5)+warm*core*(.35+.9*broad)*(.65+.35*sin(along+1.))+rose*band*smoothstep(.60,.78,fbm(q*2.2+11.))*1.1;
+ c*=1.-lane*.78;float grey=dot(c,vec3(.3,.55,.15));return max(vec3(0.),mix(vec3(grey),c,1.45));}
+#endif
 void main(){vec2 p=(uv*2.-1.)*vec2(resolution.x/resolution.y,1.);float dist=mix(27.,11.5,c1),tilt=mix(.045,1.35,c0)+sin(time*.09)*.03,turn=time*.035*(.4+drift*2.);
 #if LOOK==2
  p-=vec2(sin(time*.13+seed)*.62,cos(time*.17+seed)*.28);turn=time*.018;
@@ -88,7 +97,12 @@ void main(){vec2 p=(uv*2.-1.)*vec2(resolution.x/resolution.y,1.);float dist=mix(
   if(c2>.01&&pos.y*next.y<0.){float k=pos.y/(pos.y-next.y);vec3 hit=mix(pos,next,k);float rr=length(hit);if(rr>inner&&rr<outer){float cover;vec3 l=discLight(hit,normalize(dir),rr,inner,outer,cover);col+=l*through;through*=1.-cover*.82;}}
   if(c2>.01){float rr=length(next);if(rr>inner*.95&&rr<outer)col+=mix(vec3(1.,.5,.22),palette[1],tint)*exp(-abs(next.y)*3.4)*pow(inner/rr,2.6)*dt*.03*(1.+bass)*c2*through;}
   pos=next;}
- if(!fell){vec3 d=normalize(dir);col+=night(d,c4*2.2,c5*1.5+.15)*through;}
+ if(!fell){vec3 d=normalize(dir);
+#if LOOK==2
+ col+=(night(d,c4*2.2,.12)+galaxy(d)*c5*.62*(1.+bass*.35))*through;}
+#else
+ col+=night(d,c4*2.2,c5*1.5+.15)*through;}
+#endif
  float ring=exp(-pow((closest-1.5)*7.,2.));if(!fell)col+=mix(vec3(1.,.82,.6),palette[0],tint)*ring*(.28+glow*.5+beat*.35)*through;
  col=tone(col*(1.1+glow*.5));outColour=vec4(col,transparent>.5?clamp(max(col.r,max(col.g,col.b))*2.+(fell?1.:0.),0.,1.):1.);}`,
     clouds: `

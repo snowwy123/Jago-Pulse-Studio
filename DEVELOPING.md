@@ -185,3 +185,8 @@ When `shell.js` moves controls out of a container, that module must listen on th
 - land-carve.js is copied into World (`Source/Web/land-carve.js`) and 3D (`Source/land-carve.js`, as a module). Change them together.
 - Accretion halo uses the black hole renderer when `presence > 0`.
 - Checks: nature.test.cjs, nature-browser.cjs.
+
+## Foam and the wandering lens (0.38)
+
+- `ocean.foamLook`: `water` is the current foam. A saved scene without the field is read as the earlier speckled foam, so every shipped example names the one it was made with. Calm seas get thin, broken foam from `calm` and `froth` in shared-environment.js; the 3D Workshop holds a copy.
+- The Wandering lens black hole bends a whole galaxy (`galaxy()` in nature-renderer.js), since a lens over an empty sky has nothing to bend.
