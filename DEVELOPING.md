@@ -176,3 +176,12 @@ When `shell.js` moves controls out of a container, that module must listen on th
 - Tools/make-music-examples.cjs plans the films that follow a song: one place, palette and cutting speed per section. It leaves the recordings alone. `import <hits.json>` assembles Long way up from its Sound files.
 - music-controls.js: section colours now reach a look's `secondColour` too, in films with `presence > 0`.
 - Checks: workshop.test.cjs, visual-library-browser.cjs, sound-music-examples-browser.cjs.
+
+## Forces of nature, ink and living networks (0.37)
+
+- nature-model.js holds six families (fire, gravity, clouds, land, ink, colony): their looks, six controls each and saved settings. `of` remembers which look the values belong to, so a different look starts from its own.
+- nature-renderer.js draws fire, black holes, clouds and land. These depend only on time, so any frame can be drawn on its own. Land is carved once in short bursts by land-carve.js; exact renders wait for it.
+- living-renderer.js runs the ink and the networks: 30 fixed steps a second from the start of the scene, with saved states to jump back to. Seeking, looping and export therefore repeat exactly. Anything that needs an exact frame must await `PulseExperimental.prepareFrame` when `prepares(engine)` is true.
+- land-carve.js is copied into World (`Source/Web/land-carve.js`) and 3D (`Source/land-carve.js`, as a module). Change them together.
+- Accretion halo uses the black hole renderer when `presence > 0`.
+- Checks: nature.test.cjs, nature-browser.cjs.

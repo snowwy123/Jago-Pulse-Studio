@@ -63,15 +63,16 @@ function windowSeat(p) {
     { ...late, feel: 'outro', motion: 1.2, shots: [['Soft light', 'Defocused lights', 1, { arrive: 'dissolve' }]] },
   ]);
 }
-// ---- Long way up: a single light in the dark, a road, the ground falling away, a climb that keeps tightening, and the sun.
+// ---- Long way up: a black hole, a road, mountains falling away into cloud, a climb that keeps tightening, and the sun.
+const wide = { settings: { quality: 960 } };
 const lilac = { background: '#1a1838', colours: ['#f4eaff', '#b69bff', '#7fd0e8'] }, climb = { background: '#0a0714', colours: ['#fff2d8', '#ff5a4f', '#a03bff'] }, noon = { background: '#2b0d2e', colours: ['#fff3c9', '#ffb224', '#ff3f86'] }, dawn = { background: '#2c1b3a', colours: ['#ffeccb', '#ff9d6b', '#c46bb0'] }, teal = { background: '#04191f', colours: ['#e8fff4', '#19d3b0', '#4b8bff'] };
 function longWayUp(p) {
   return film(Object.assign(p, looks, { beatPunch: 0.6, transitionLength: 1.4 }), [
-    { ...night, feel: 'inherit', shots: [['space', 'Constellation sea', 3], ['Aurora curtains', 'Veil', 2, { arrive: 'dissolve' }]] },
-    { ...teal, feel: 'verse', motion: 1.4, reaction: 1.5, density: 1.3, shots: [['road', 'Neon circuit', 2, bright], ['lattice', 'Pulse columns', 1], ['Light trails', 'Electric threads', 1], ['road', 'Neon circuit', 1, bright], ['Living tiles', 'Quarter-circle dance', 1], ['workshop', 'Mirrored tide', 1]] },
-    { ...lilac, feel: 'breakdown', motion: 1.6, reaction: 1.8, density: 1.6, shots: [['atmosphere', 'Cloud sea', 3, { arrive: 'dissolve', settings: { colour: 'vivid', roleColours: ['#7fd0e8', '#b69bff', '#f4eaff'] } }], ['Ripple pools', 'Still water', 2, { arrive: 'dissolve' }]] },
-    { ...climb, feel: 'build', motion: 1.1, shots: [['workshop', 'Warp gate', 2, { arrive: 'dissolve' }], ['workshop', 'Hypnotic spiral', 1], ['Optical tunnel', 'Endless frames', 0.5], ['Optical tunnel', 'Offset portals', 0.5], ['Prismatic beams', 'Interlaced rays', 0.25], ['Kaleidoscope', 'Prism facets', 0.25], ['Shockwaves', 'Hex impact', 0.25], ['space', 'Constellation sea', 0.25]] },
-    { ...noon, feel: 'drop', shots: [['Sunburst', 'Rising sun', 1], ['Shockwaves', 'Drum rings', 0.5], ['Beat confetti', 'Dot burst', 0.5], ['workshop', 'Ring meter', 1], ['prism', 'Petal mandala', 1], ['Light wall', 'Level wall', 0.5], ['Poster shapes', 'Round cuts', 0.5], ['workshop', 'Cut-glass kaleidoscope', 1], ['flow', 'Voltage garden', 1], ['Sunburst', 'Strobe wheel', 0.5], ['Beat confetti', 'Cut-paper pops', 0.5], ['Sunburst', 'Rising sun', 1]] },
+    { ...night, feel: 'inherit', shots: [['gravity', 'Event horizon', 3, wide], ['Aurora curtains', 'Veil', 2, { arrive: 'dissolve' }]] },
+    { ...teal, feel: 'verse', motion: 1.4, reaction: 1.5, density: 1.3, shots: [['road', 'Neon circuit', 2, bright], ['lattice', 'Pulse columns', 1], ['ink', 'Smoke plumes', 2, wide], ['Living tiles', 'Quarter-circle dance', 1], ['workshop', 'Mirrored tide', 1]] },
+    { ...lilac, feel: 'breakdown', motion: 1.6, reaction: 1.8, density: 1.6, shots: [['land', 'Snowline', 2, { arrive: 'dissolve', settings: { quality: 960, nature: { tint: 0.12, travel: 0.5 } } }], ['clouds', 'Above the clouds', 3, { arrive: 'dissolve', settings: { quality: 960, roleColours: ['#7fb0e8', '#b69bff', '#ffe9d0'], nature: { tint: 0.45, travel: 0.6 } } }]] },
+    { ...climb, feel: 'build', motion: 1.1, shots: [['workshop', 'Warp gate', 2, { arrive: 'dissolve' }], ['fire', 'Spectrum of flame', 1, wide], ['Optical tunnel', 'Endless frames', 0.5], ['Optical tunnel', 'Offset portals', 0.5], ['Prismatic beams', 'Interlaced rays', 0.25], ['Kaleidoscope', 'Prism facets', 0.25], ['Shockwaves', 'Hex impact', 0.25], ['space', 'Constellation sea', 0.25]] },
+    { ...noon, feel: 'drop', shots: [['Sunburst', 'Rising sun', 1], ['Shockwaves', 'Drum rings', 0.5], ['Beat confetti', 'Dot burst', 0.5], ['workshop', 'Ring meter', 1], ['fire', 'Ring of fire', 1, wide], ['Light wall', 'Level wall', 0.5], ['Poster shapes', 'Round cuts', 0.5], ['workshop', 'Cut-glass kaleidoscope', 1], ['colony', 'Rival colonies', 1, wide], ['Sunburst', 'Strobe wheel', 0.5], ['Beat confetti', 'Cut-paper pops', 0.5], ['Sunburst', 'Rising sun', 1]] },
     { ...dawn, feel: 'outro', motion: 1.5, reaction: 1.4, shots: [['water', 'Sunset swell', 3, { arrive: 'dissolve' }]] },
   ]);
 }
