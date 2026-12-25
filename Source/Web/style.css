@@ -431,3 +431,16 @@ dialog .familyPreviewButton{padding:0 0 6px}
 #tapPad:active{transform:scale(.985)}
 .pickerFilters>*{margin-top:0;margin-bottom:0}
 .pickerFilters>select{flex:0 1 160px;min-width:0}
+
+/* Bringing in a clip */
+#clipDialog{width:min(620px,94vw)}#clipView{display:block;width:100%;max-height:44vh;background:#14101f;border-radius:10px}
+#clipBar{position:relative;height:34px;margin:12px 0 4px;border-radius:8px;background:var(--j-well)}#clipPart{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--j-go);opacity:.45}#clipHead{position:absolute;top:0;bottom:0;width:2px;background:var(--j-text)}
+#clipBar input{position:absolute;inset:0;width:100%;height:34px;margin:0;background:none;pointer-events:none;appearance:none;z-index:2}#clipBar input::-webkit-slider-runnable-track{background:none;height:34px}#clipBar input::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:14px;height:34px;margin:0;border-radius:6px;border:2px solid var(--j-panel);background:var(--j-go);cursor:ew-resize}
+#clipProgress{width:100%}
+/* Painting depth */
+#depthDialog[open]{width:min(1180px,96vw);max-width:none;height:min(780px,94vh);max-height:none;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;overflow:hidden}
+.depthBoard{display:grid;place-items:center;min-height:0;background:repeating-conic-gradient(#0002 0 25%,#0000 0 50%) 0 0/22px 22px,var(--j-well);border-radius:12px;overflow:hidden}#depthCanvas{max-width:100%;max-height:100%;touch-action:none;cursor:none;outline-offset:-3px}
+.depthSide{overflow:auto;min-height:0}.depthSide h2{margin-top:0}.depthTools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.depthTools button{padding:0 4px}.depthTools [aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}.depthTools [data-tool=front][aria-pressed=true]{background:#ff4f8b;color:#1b0a12}.depthTools [data-tool=middle][aria-pressed=true]{background:#2fc4ff;color:#04141c}
+#depthSay{min-height:3.2em}#depthView{width:100%;max-height:210px;object-fit:contain;border-radius:10px;margin-top:12px;background:var(--j-well)}
+#clipMotion[hidden],#depthMotion[hidden]{display:none}
+@media(max-width:820px){#depthDialog[open]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.depthSide{max-height:44vh}#depthView{display:none}}

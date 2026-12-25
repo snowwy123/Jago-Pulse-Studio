@@ -2,18 +2,8 @@
 // Send and receive for Pulse. A scene, a film loop or single layers go out as frames; stills and loops
 // from the other studios arrive as layers. Music from Sound keeps its own window with timing choices.
 {
-// Frames join into one animated PNG, which Pulse already plays against the timeline.
-const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xedb88320:n>>>1;return n}),crc=bytes=>{let c=~0;for(const b of bytes)c=crcTable[(c^b)&255]^c>>>8;return ~c>>>0};
-const u32=n=>[n>>>24&255,n>>>16&255,n>>>8&255,n&255],bytesOf=src=>Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));
-function chunk(type,data){const body=new Uint8Array(4+data.length);body.set([...type].map(c=>c.charCodeAt(0)));body.set(data,4);const out=new Uint8Array(12+data.length);out.set(u32(data.length));out.set(body,4);out.set(u32(crc(body)),8+data.length);return out}
-function parts(bytes){const v=new DataView(bytes.buffer,bytes.byteOffset),out=[];for(let p=8;p+12<=bytes.length;){const n=v.getUint32(p);out.push({type:String.fromCharCode(...bytes.subarray(p+4,p+8)),data:bytes.subarray(p+8,p+8+n)});p+=12+n}return out}
-function animate(frames,width,height){
- let order=0,header='';const out=[new Uint8Array([137,80,78,71,13,10,26,10])];
- frames.forEach((f,i)=>{const all=parts(bytesOf(f.src)),head=all.find(c=>c.type==='IHDR').data;if(!i){header=String(head);out.push(chunk('IHDR',head),chunk('acTL',new Uint8Array([...u32(frames.length),0,0,0,0])))}else if(String(head)!==header)throw Error('The frames in this loop do not match each other.');
-  out.push(chunk('fcTL',new Uint8Array([...u32(order++),...u32(width),...u32(height),...u32(0),...u32(0),...[Math.round(f.duration*1000),1000].flatMap(n=>[n>>>8&255,n&255]),0,0])));
-  for(const c of all.filter(c=>c.type==='IDAT'))if(!i)out.push(chunk('IDAT',c.data));else{const d=new Uint8Array(c.data.length+4);d.set(u32(order++));d.set(c.data,4);out.push(chunk('fdAT',d))}});
- out.push(chunk('IEND',new Uint8Array(0)));return new Blob(out,{type:'image/png'});
-}
+// Loops arrive as clips, frame for frame, so printed dots keep their exact pixels.
+const bytesOf=src=>Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));
 const key=(p,l)=>JagoSuite.key(p,l),drawnLayers=()=>scene().layers.filter(l=>!l.hidden);
 const start=()=>project.scenes.slice(0,sceneIndex).reduce((n,s)=>n+s.duration,0),whole=()=>project.duration<=12;
 const adapter={
@@ -36,7 +26,7 @@ const adapter={
  async accept(p){if(p.sourceStudio!=='music')return false;await PulseSoundImport.receive(p);return true},
  async import(p,o){
   if(exporting)throw Error('Let the current export finish first.');const made=[];
-  for(const l of p.layers){let data=l.frames[0].src;await JagoSuite.decode(data);if(l.frames.length>1)data=await dataURL(animate(l.frames,p.width,p.height));if(data.length>21e6)throw Error('This loop is too large for Pulse. Send a smaller size or fewer frames.');made.push({l,key:key(p,l),asset:{id:'asset-'+crypto.randomUUID(),kind:'image',name:l.name.slice(0,160),data}})}
+  for(const l of p.layers){let data=l.frames[0].src;await JagoSuite.decode(data);let asset;if(l.frames.length>1){const blobs=l.frames.map(f=>new Blob([bytesOf(f.src)],{type:'image/png'}));if(blobs.reduce((n,b)=>n+b.size,0)>PulseClips.LIMITS.data)throw Error('This loop is too large for Pulse. Send a smaller size or fewer frames.');asset=await PulseClipImport.asset(l.name,blobs,p.width,p.height,l.frames.reduce((n,f)=>n+f.duration,0)||p.seconds)}else asset={id:'asset-'+crypto.randomUUID(),kind:'image',name:l.name.slice(0,160),data};made.push({l,key:key(p,l),asset})}
   const incoming=JSON.parse(JSON.stringify(snapshot()));if(incoming.assets.length+made.length>80)throw Error('This film already holds 80 pictures and fonts. Remove some first.');
   const fit=Math.min(1,(p.width/p.height)/(incoming.width/incoming.height)),put=(s,m)=>{const old=o.mode==='update'?s.layers.find(l=>l.suiteKey===m.key):null;if(old){old.assetId=m.asset.id;return old.id}if(o.mode==='update')return null;if(s.locked)throw Error('Unlock '+s.name+' first.');if(s.layers.length>=40)throw Error(s.name+' already has 40 layers.');const layer=P.layer('sent-'+crypto.randomUUID(),'image',{assetId:m.asset.id,name:m.asset.name,motion:'still',aboveVisual:true,x:.5,y:.5,size:Math.min(1,.9*Math.max(fit,.2))});layer.suiteKey=m.key;s.layers.push(layer);return layer.id};
   let next=incoming,at=sceneIndex,chosen=null;
@@ -55,5 +45,5 @@ const adapter={
 const session=window.JagoSession;window.JagoSession=undefined;JagoSuite.register(adapter);window.JagoSession=session;adapter.studio='pulse';
 if(window.chrome?.webview)chrome.webview.addEventListener('message',e=>{if(e.data?.type==='pulse-transfer-error')status('Send: '+e.data.message)});
 const files=PulseApp.importFiles;importFiles=async incoming=>{const list=[...incoming],sent=list.length===1&&/\.jagotransfer$/i.test(list[0].name)?list[0]:null;if(!sent)return files(incoming);try{if(sent.size>110e6)throw Error('Choose a file below 110 MB.');await JagoSuite.receive(JSON.parse(await sent.text()))}catch(e){status('Send: '+e.message)}};PulseApp.importFiles=importFiles;
-window.PulseSend={animate,adapter};
+window.PulseSend={adapter};
 }

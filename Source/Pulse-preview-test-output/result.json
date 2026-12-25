@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "scope": "Synthetic generated scenes, Chromium CPU throttling 4x. Not a physical low-end-PC or real GPU benchmark.",
+  "rows": [
+    {
+      "engine": "strata",
+      "detailed": {
+        "medianMs": 76.59999990463257,
+        "width": 1920,
+        "height": 1080,
+        "geometry": 55
+      },
+      "light": {
+        "medianMs": 31.100000023841858,
+        "width": 480,
+        "height": 270,
+        "geometry": 18
+      },
+      "economy": {
+        "medianMs": 30.100000023841858,
+        "width": 320,
+        "height": 180,
+        "geometry": 12
+      }
+    },
+    {
+      "engine": "filament",
+      "detailed": {
+        "medianMs": 806.1000000238419,
+        "width": 1920,
+        "height": 1080,
+        "geometry": 55
+      },
+      "light": {
+        "medianMs": 158,
+        "width": 480,
+        "height": 270,
+        "geometry": 18
+      },
+      "economy": {
+        "medianMs": 132.39999997615814,
+        "width": 320,
+        "height": 180,
+        "geometry": 12
+      }
+    },
+    {
+      "engine": "field",
+      "detailed": {
+        "medianMs": 0.9000000953674316,
+        "width": 1920,
+        "height": 1080,
+        "geometry": 55
+      },
+      "light": {
+        "medianMs": 0.8000000715255737,
+        "width": 480,
+        "height": 270,
+        "geometry": 18
+      },
+      "economy": {
+        "medianMs": 0.7999999523162842,
+        "width": 320,
+        "height": 180,
+        "geometry": 12
+      }
+    },
+    {
+      "engine": "canopy",
+      "detailed": {
+        "medianMs": 192.10000002384186,
+        "width": 1920,
+        "height": 1080,
+        "geometry": 55
+      },
+      "light": {
+        "medianMs": 73,
+        "width": 480,
+        "height": 270,
+        "geometry": 18
+      },
+      "economy": {
+        "medianMs": 74.19999992847443,
+        "width": 320,
+        "height": 180,
+        "geometry": 12
+      }
+    },
+    {
+      "engine": "road",
+      "detailed": {
+        "medianMs": 3.899999976158142,
+        "width": 1920,
+        "height": 1080,
+        "geometry": 55
+      },
+      "light": {
+        "medianMs": 2.4000000953674316,
+        "width": 480,
+        "height": 270,
+        "geometry": 18
+      },
+      "economy": {
+        "medianMs": 3.3000000715255737,
+        "width": 320,
+        "height": 180,
+        "geometry": 12
+      }
+    },
+    {
+      "engine": "flight",
+      "detailed": {
+        "medianMs": 100.89999997615814,
+        "width": 1920,
+        "height": 1080,
+        "geometry": 55
+      },
+      "light": {
+        "medianMs": 17.199999928474426,
+        "width": 480,
+        "height": 270,
+        "geometry": 18
+      },
+      "economy": {
+        "medianMs": 17.399999976158142,
+        "width": 320,
+        "height": 180,
+        "geometry": 12
+      }
+    }
+  ],
+  "playback": {
+    "draws": 23,
+    "time": 1.9080999999999986,
+    "playing": true
+  },
+  "errors": []
+}
