@@ -232,13 +232,13 @@ void main(){vec2 p=(uv*2.-1.)*vec2(resolution.x/resolution.y,1.);float top=.5+c0
     const h = { canvas, gl, buffer, programs: new Map(), lands: new Map(), lost: false, linear: gl.getExtension('OES_texture_float_linear') }; h.volume = noiseVolume(gl); canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); h.lost = true; }); return h;
   }
   function close() { if (!host) return; host.gl.getExtension('WEBGL_lose_context')?.loseContext(); host = null; }
+  const sources = (engine, look) => [vertex, head.replace('#version 300 es', '#version 300 es\n#define LOOK ' + look) + (extra[engine] || '') + shaders[engine]];
   function program(h, engine, look) {
     const key = engine + look; if (h.programs.has(key)) return h.programs.get(key);
-    const gl = h.gl, p = gl.createProgram(), source = head.replace('#version 300 es', '#version 300 es\n#define LOOK ' + look) + (extra[engine] || '') + shaders[engine];
-    for (const [kind, code] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, source]]) { const s = gl.createShader(kind); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(engine + ' ' + look + ': ' + gl.getShaderInfoLog(s)); gl.attachShader(p, s); gl.deleteShader(s); }
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    const item = { program: p, at: new Map() }; h.programs.set(key, item); return item;
+    const item = { program: PulseEffects.finish(h.gl, ...sources(engine, look), engine + ' ' + look + ': '), at: new Map() }; h.programs.set(key, item); return item;
   }
+  function warm(engine, look) { if (host?.lost) host = null; const h = host || (host = open()); return h.programs.has(engine + look) ? [] : [PulseEffects.start(h.gl, ...sources(engine, look))]; }
+  for (const engine of Object.keys(shaders)) PulseEffects.builders[engine] = (s) => warm(engine, s.look);
   function landTexture(h, seed, look) {
     const key = seed + ':' + look, v = landData(seed, look), old = h.lands.get(key); if (v.showers < SHOWERS) { waiting.add(h.owner); if (!falling) falling = setTimeout(drizzle, 0); }
     if (old?.version === v.version) return old.t;
@@ -268,6 +268,6 @@ void main(){vec2 p=(uv*2.-1.)*vec2(resolution.x/resolution.y,1.);float top=.5+c0
     } catch (e) { failure = e.message; throw e; }
   }
   const before = PulseExperimental.prepareFrame; PulseExperimental.prepareFrame = async (owner, p, t, images, cancel, track) => { await before(owner, p, t, images, cancel, track); await finish(p, cancel); };
-  window.PulseNatureRenderer = { render, reset: close, noiseVolume, diagnostics: () => ({ error: failure, contexts: host ? 1 : 0 }) };
+  window.PulseNatureRenderer = { render, warm, reset: close, noiseVolume, diagnostics: () => ({ error: failure, contexts: host ? 1 : 0 }) };
   window.addEventListener('pagehide', close);
 })();

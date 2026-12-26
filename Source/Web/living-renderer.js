@@ -77,7 +77,7 @@ precision highp float;uniform sampler2D a;uniform int look;flat out int s;void m
   const dropFragment = `#version 300 es
 precision highp float;flat in int s;out vec4 o;uniform float amount;void main(){o=vec4(s==0?amount:0.,s==1?amount:0.,s==2?amount:0.,0.);}`;
 
-  function compile(gl, vs, fs) { const p = gl.createProgram(); for (const [kind, code] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(kind); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); gl.deleteShader(s); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return { program: p, at: new Map() }; }
+  const compile = (gl, vs, fs) => ({ program: PulseEffects.finish(gl, vs, fs), at: new Map() });
   // One graphics context serves every scene and layer; each only owns its own textures.
   function open() {
     if (host && !host.lost) return host; states = [];
@@ -88,7 +88,10 @@ precision highp float;flat in int s;out vec4 o;uniform float amount;void main(){
     const quad = gl.createVertexArray(); gl.bindVertexArray(quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     host = { canvas, gl, quad, none: gl.createVertexArray(), programs: {}, lost: false }; const mine = host; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); mine.lost = true; }); return host;
   }
-  function program(name) { const h = host; if (!h.programs[name]) { const gl = h.gl, item = name === 'drop' ? compile(gl, dropVertex, dropFragment) : compile(gl, vertex.replace('in vec2', 'layout(location=0) in vec2'), top + source[name]); h.programs[name] = item; } return h.programs[name]; }
+  const sources = (name) => name === 'drop' ? [dropVertex, dropFragment] : [vertex.replace('in vec2', 'layout(location=0) in vec2'), top + source[name]];
+  function program(name) { const h = host; return h.programs[name] || (h.programs[name] = compile(h.gl, ...sources(name))); }
+  const parts = { ink: ['pour', 'force', 'divergence', 'pressure', 'project', 'carry', 'dye', 'inkShow'], colony: ['birth', 'walk', 'drop', 'spread', 'colonyShow'] };
+  for (const engine of Object.keys(parts)) PulseEffects.builders[engine] = () => { const h = open(); return parts[engine].filter((name) => !h.programs[name]).map((name) => PulseEffects.start(h.gl, ...sources(name))); };
   function texture(w, h, format, smooth, edge) { const gl = host.gl, t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, format, w, h); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, smooth ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_MAG_FILTER, smooth ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_WRAP_S, edge], [gl.TEXTURE_WRAP_T, edge]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); return { t, f, w, h, format }; }
   const pair = (...v) => ({ read: texture(...v), write: texture(...v) }), swap = (p) => { [p.read, p.write] = [p.write, p.read]; };
   const drop = (x) => { if (x && host) { host.gl.deleteTexture(x.t); host.gl.deleteFramebuffer(x.f); } };
